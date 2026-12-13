@@ -26,7 +26,7 @@ The bound saves one opposite pair over [Xiang's 30 directions](https://doi.org/1
 
 ## Reproduce the exact computations
 
-Use Python 3.8 or later from the repository root. The 879-line verifier uses only `itertools`, `math.isqrt` and `fractions.Fraction` from the standard library. All finite data are generated in memory. No packages, downloads or auxiliary input files are required.
+Use Python 3.8 or later from the repository root. The 883-line verifier uses only `itertools`, `math.isqrt` and `fractions.Fraction` from the standard library. All finite data are generated in memory. No packages, downloads or auxiliary input files are required.
 
 ```sh
 python3 verify_hadwiger_4d_sym28.py

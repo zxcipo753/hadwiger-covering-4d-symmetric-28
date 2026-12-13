@@ -212,7 +212,7 @@ def triangle(cell, stats, axes=(True, True), depth=17):
 def endpoint(cell, t):
     p, q, a, b, g, h, m, v, z = cell
     if t < max(a, b):
-        raise RuntimeError("support below both ring constraints")
+        raise RuntimeError("support below a ring lower bound")
     x, y = ((t-a)*C+p-1)//p, ((t-b)*C+q-1)//q
     value = (m-C)*C**3+v*x*x+z*y*y-m*C*t*t
     root = ceilroot(x*x+y*y+C*C-t*t)
@@ -726,7 +726,10 @@ def phase_test(signs, mass, length, code):
         raise RuntimeError("phase miss not strict")
     if length**2*p*p >= 1:
         raise RuntimeError("phase repair did not enter")
-    if 2*p*p >= 1 or 2*q*q >= 1 or max(p, q) >= F(7, 9):
+
+
+def deletion_test(code):
+    if any(3*b <= C or 2*b*b >= C*C or 9*b >= 7*C for b in code[2:]):
         raise RuntimeError("deletion criterion")
 
 
@@ -784,7 +787,7 @@ def mutations(cs, boxes, radii):
     reject("missing first axis", triangle, t, [0]*7, (False, True))
     reject("missing second axis", triangle, t, [0]*7, (True, False))
     reject("insufficient simplex depth", triangle, t, [0]*7, (True, True), 0)
-    reject("support below both ring constraints", endpoint, t, max(t[2:4])-1)
+    reject("support below a ring lower bound", endpoint, t, max(t[2:4])-1)
     reject("inconsistent scalar cutoff", envelope, t, 0, [0]*7, CUT-1)
     shallow = make_cell((0, 1000, 20000, 20000), 3, cs)
     deep = make_cell((0, 1000, 90000, 90000), 3, cs)
@@ -837,7 +840,7 @@ def mutations(cs, boxes, radii):
     reject("phase spike outside slabs", phase_test, PHASE_SIGNS, pm, F(9, 5), row(33))
     reject("phase miss not strict", phase_test, PHASE_SIGNS, pm, F(3, 2), row(33))
     reject("phase repair did not enter", phase_test, PHASE_SIGNS, pm, pl, replace(row(33), 2, 80000))
-    reject("deletion criterion", phase_test, PHASE_SIGNS, pm, pl, replace(row(33), 3, 72000))
+    reject("deletion criterion", deletion_test, replace(row(0), 3, 72000))
     reject("parity line norm", cube_sandwich, ((58, 40, 91), PARITY[1]))
     reject("lost strict cube residual", cube_sandwich, ((1, 1, 2), (1, 1, 2)))
     return len(seen)
@@ -868,6 +871,7 @@ def check():
         raise RuntimeError("graph and lift census")
     uniform_step(tuple(row(i) for i in range(67)), cs, F(999, 1000), F(4, 5), F(2499, 2500))
     phase_test(PHASE_SIGNS, F(2, 5), F(17, 10), row(33))
+    deletion_test(row(0))
     if cube_sandwich(PARITY) != ((19, 13), F(30726, 34225)):
         raise RuntimeError("cube sandwich census")
     if mutations(cs, boxes, rs) != 79:

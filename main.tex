@@ -1349,7 +1349,7 @@ Since \(0<\gamma/(2\beta+\gamma)\le1\), the point
 ray from \(x\).
 \end{proof}
 
-For a fixed antipodal code of covering cosine \(c\), take a worst
+For a fixed antipodal code of covering cosine \(0<c<1\), take a worst
 radial direction \(u\) and \(x=Ru\) at \(R^2(1-c^2)=1\).
 The lines through \(x\) parallel to the code directions all miss
 \(\intr B\). By Lemma~\ref{lem:spike} the code fails at the tip of
@@ -1664,8 +1664,10 @@ negative on all four. Such a functional supports the body somewhere.
 The four coordinate vectors and their negative sum positively span,
 so five suffice.
 
-At a vertex of \(F\) supported on coordinates \(i,j\), the label
-must match both signs strictly and satisfy
+The exact value \(I(F)=8\) was also obtained by Eriksson~\cite[Theorem~2.1]{Erik},
+and Pieck~\cite{Pieck} gave an eight-direction certificate. We give a
+direct proof in root coordinates. At a vertex of \(F\) supported on
+coordinates \(i,j\), the label must match both signs strictly and satisfy
 \[
                       |d_i|+|d_j|>\sum_{k\notin\{i,j\}}|d_k| .
 \]
@@ -1822,7 +1824,7 @@ Distinct semantic negative controls & 79\\
 \end{table}
 
 \paragraph{Arithmetic and reproduction.}
-The \(879\)-line program uses Python \(3.8\) or later and only
+The \(883\)-line program uses Python \(3.8\) or later and only
 \code{itertools}, \code{math} (integer square root) and
 \code{fractions} from the standard library. It uses integers,
 floor division, exact rational numbers and comparisons after clearing
@@ -1912,6 +1914,15 @@ V.~Boltyanski, H.~Martini and P.~S.~Soltan,
 Universitext, Springer, Berlin, 1997.
 \doi{10.1007/978-3-642-59237-9}.
 
+\bibitem{Erik}
+L.~Eriksson,
+\emph{Higher-Dimensional Hadwiger Covering Beyond Three Dimensions:
+Exact Illumination and Continuum Covering of the Self-Dual 4D 24-Cell,
+4D Regular Polytope Radii, Factor-\(d\) Helly Collapse, and the
+Measure-1 Double-Shadow Obstruction},
+Zenodo preprint, November 27, 2026.
+\doi{10.5281/zenodo.24648204}.
+
 \bibitem{GM}
 I.~Gohberg and A.~S.~Markus,
 \emph{A certain problem about the covering of convex sets with
@@ -1963,7 +1974,7 @@ J. Geom. \textbf{111} (2020), Article~42.
 A.~R.~Pullagurla,
 \emph{Centrally symmetric convex bodies in \(\R^4\) are illuminated
 by 23 pairs of opposite directions}, Zenodo preprint, 2026.
-\doi{10.5281/zenodo.24763571}.
+\doi{10.5281/zenodo.24768640}.
 
 \bibitem{Rog}
 C.~A.~Rogers,
