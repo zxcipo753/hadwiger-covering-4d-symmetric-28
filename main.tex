@@ -1,0 +1,1988 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Twenty-Eight Illuminating Directions for Centrally Symmetric Convex Bodies in Dimension Four},
+  pdfauthor={Qian Peng and Peiwei Wu},
+  pdfsubject={Illumination and homothetic covering of convex bodies}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}{Finite Claim}
+\renewcommand{\theclaim}{\Alph{claim}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\B}{B_2^4}
+\newcommand{\Qb}{B_\infty^4}
+\newcommand{\Cb}{B_1^4}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\gridfloor}[1]{\left\lfloor #1\right\rfloor_{\!C}}
+\newcommand{\gridceil}[1]{\left\lceil #1\right\rceil_{\!C}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\DeclareMathOperator{\intr}{int}
+\DeclareMathOperator{\ri}{relint}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\tr}{tr}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+
+\title{Twenty-Eight Illuminating Directions\\
+for Centrally Symmetric Convex Bodies\\
+in Dimension Four}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every centrally symmetric convex body \(K\) in dimension four can be
+illuminated by fourteen pairs of opposite directions. Thus \(H_4^s\le 28\), saving one
+pair over Xiang's bound of \(30\) and two over Prymak's bound of \(32\).
+In John position the same unit vectors, multiplied by \(4/5\), give the
+centres of a covering by translates of \((2499/2500)K\).
+Two contact normals determine a pair of axes and a complementary plane.
+We tilt two staggered regular hexagons out of this plane. The projections
+of the remaining contacts determine arcs on the projective circle.
+Two second moments of the contacts allow us to select one phase for
+which the open cylinders of radius \(999/1000\) about the fourteen lines
+cover the entire intersection of the contact slabs. The finite certificate
+uses exact integer and rational arithmetic throughout. Its verification
+took less than one second in the reported runs and used no floating-point
+operations.
+\end{abstract}
+
+\noindent{\small
+\textit{2020 Mathematics Subject Classification.} Primary 52A20, secondary 52C17.\\
+\textit{Keywords.} Hadwiger covering problem, illumination number, central
+symmetry, John ellipsoid, homothetic covering.}
+
+\section{Introduction and main results}
+
+How many smaller positive homothets of a convex body suffice to cover it?
+Each smaller copy of a four-cube can contain at most one of its sixteen
+vertices. Hadwiger's conjecture predicts that sixteen copies suffice for
+every four-dimensional convex body. We study the case of central symmetry.
+
+Write \(I(K)\) for the least number of directions illuminating the boundary
+of \(K\), and \(H_4^s\) for the supremum of \(I(K)\) over centrally symmetric
+convex bodies in \(\R^4\). We label a direction by the \emph{outward}
+vector \(d\), so that the motion from \(x\) is to \(x-td\), \(t>0\).
+We centre \(K\) at the origin and write \(B=\B\) for the Euclidean unit
+ball. In symmetric John position \(B\) is an ellipsoid of maximum volume
+in \(K\).
+
+\begin{theorem}\label{thm:main}
+Every centrally symmetric convex body \(K\) in \(\R^4\) can be illuminated
+by at most fourteen pairs of opposite directions. In particular,
+\[
+                         16\le H_4^s\le 28.
+\]
+More precisely, in symmetric John position fix any John decomposition
+\eqref{eq:john} with at most ten terms and put
+\(D=\{x: |u_i\cdot x|\le 1,\ 1\le i\le m\}\).
+There are fourteen unit vectors \(d_1,\ldots,d_{14}\) such that
+\[
+ \begin{aligned}
+ D&\subset \bigcup_{j=1}^{14}
+   \{x:\dist(x,\R d_j)<999/1000\},\\
+ K&\subset \bigcup_{j=1}^{14}\ \bigcup_{\sigma=\pm1}
+   \left(\sigma\,\frac45 d_j+\frac{2499}{2500}K\right).
+ \end{aligned}
+\]
+\end{theorem}
+
+\subsection*{The covering problem}
+Levi~\cite{Levi} treated the planar problem of covering by translates
+of the interior. Hadwiger~\cite{Had} asked the question in higher
+dimensions. Gohberg and Markus~\cite{GM} formulated the problem using
+smaller homothets, and Boltyanski~\cite{Bol} gave the equivalent
+illumination formulation. For background see
+\cite{BMS,Bez}. The general covering estimates of Rogers~\cite{Rog}
+and Rogers and Zong~\cite{RZ} relate translative coverings to covering
+density and volume. In small dimensions a choice of directions adapted
+to the body can give much smaller bounds.
+
+Lassak~\cite{Las} proved the sharp bound of eight for centrally symmetric
+three-dimensional bodies. In dimension four Prymak and
+Shepelska~\cite{PS} obtained \(96\) for arbitrary convex bodies. For
+centrally symmetric bodies Arman, Bondarenko and Prymak~\cite[Theorem~1.1]{ABP}
+obtained \(72\) by lattice coverings using the John ellipsoid.
+Pieck~\cite{Pieck} and Pullagurla~\cite{Pull} gave bounds of \(60\)
+and \(46\), respectively.
+
+The two closest results use a circumscribed parallelotope. Prymak
+\cite[Theorem~1]{Pry} obtained sixteen opposite pairs by working with
+the edge midpoints of a four-cube and perturbing selected pairs.
+Xiang~\cite[Theorem~1]{Xiang} used a weighted extremum in the polar
+to delete one pair, obtaining fifteen opposite pairs. Theorem~\ref{thm:main}
+reduces the unconditional bound from \(30\) to \(28\), saving a full pair
+over Xiang and two over Prymak. In John coordinates the contraction
+factor \(2499/2500\) and translation length \(4/5\) are uniform over
+all bodies.
+The conjectured value \(H_4^s=16\) remains open.
+
+\subsection*{Why the phase matters}
+A point \(x\) far from \(B\) needs a line making a small angle with its
+radius if a step along the line is to reach the ball. The inclusion
+\(K\subset 2B\) alone leaves all radial directions possible at radius
+two. Even \(34\) fixed rays fail the resulting ball test. Two John
+contacts restrict the possible radii in a distinguished plane. We use
+the two bisectors of these contacts as axes, and tilt two regular
+hexagons out of the orthogonal plane, one towards each axis. Their
+relative rotation is fixed at \(30^\circ\).
+
+The remaining difficulty is concentrated near the orthogonal plane.
+For example, in the ten-contact system of Section~\ref{sec:obstructions},
+a point of norm \(17/10\) in that plane misses all the unit cylinders
+at one phase and enters a cylinder after a rotation through \(30^\circ\).
+We need one phase that works simultaneously at every point, including
+points away from the plane.
+
+Two finite estimates in Section~\ref{sec:family} confine every possible
+failure to a short angular interval and bound the two components of its
+radius. Each sufficiently long projected contact then certifies an arc
+of usable lines on the projective circle. Three such lines spaced by
+\(60^\circ\) determine the phase. If the arcs supply no such triple,
+a longest component supplies two of its members. A putative failure
+at the third constrains \emph{all} the contacts for the same test
+vector. A weighted sum of two moment identities rules it out.
+Section~\ref{sec:phase} gives this argument and proves the common
+contraction estimate. Section~\ref{sec:trig} supplies the trigonometric
+bounds used in the finite checks.
+
+\subsection*{Sixteen directions and the limits of fixed choices}
+Section~\ref{sec:lift} proves the sharp class bound \(I(K)\le16\) when
+there is a direction on which the supporting normals at each boundary
+point have a common weak sign. This includes bodies with a segment
+summand. We also give direct proofs for belt polytopes and zonoids.
+Section~\ref{sec:models} gives explicit neighbourhoods of the ball,
+cube, cross-polytope and regular \(24\)-cell in the centred multiplicative
+Banach--Mazur distance. In particular,
+\[
+ d(K,B)^2\le \frac{8}{6-\sqrt2}\ \Longrightarrow\ I(K)\le16,
+ \qquad
+ d(K,B)^2\le 2\ \Longrightarrow\ I(K)\le24.
+\]
+Section~\ref{sec:obstructions} separates lower bounds on rules that use
+partial information from illumination numbers of individual bodies.
+Section~\ref{sec:certificate} describes the certificate. The finite
+checks use only integer and rational arithmetic and took less than
+one second in the reported runs.
+
+\section{Preliminaries and symmetric John position}\label{sec:prelim}
+
+\subsection{Illumination, homothets and cylinders}
+A convex body is compact and convex with nonempty interior in its
+ambient space. We use \(\subset\) for inclusion allowing equality.
+Write \(h_K(n)=\max_{x\in K}n\cdot x\). A label \(d\)
+illuminates \(x\in\partial K\) precisely when
+\begin{equation}\label{eq:normals}
+ n\cdot d>0\quad\text{for every }n\ne0
+                 \text{ with }n\cdot x=h_K(n).
+\end{equation}
+Indeed, entry into the interior makes each supporting inequality strict.
+Conversely, the unit supporting normals at \(x\) form a compact set.
+On a neighbourhood of this set \(n\cdot d\) has a positive lower bound.
+On the compact complement the support inequalities at \(x\) have
+uniform slack. Thus for sufficiently small \(t>0\) all the inequalities
+at \(x-td\) are strict, which gives interior entry by separation.
+
+Suppose \(0\in\intr K\) and the finite family \(d_i\) illuminates \(K\).
+For each boundary point choose a working step. It works on an open
+neighbourhood of that point, and for points in \(K\) all smaller
+positive steps still work by convexity. A finite subcover of the
+boundary gives a common positive step on these neighbourhoods.
+The remaining compact subset lies in the interior, so decreasing
+the common step further covers it too. With \(\norm{\cdot}_K\) the
+gauge of \(K\), continuity now gives
+\[
+             \max_{x\in K}\min_i\norm{x-td_i}_K<1.
+\]
+Any positive factor between this maximum and one yields a covering
+by translates of a single smaller homothet, hence also by translates
+of the interior. Conversely, if
+\(x\in\partial K\cap(z+\lambda K)\), \(0<\lambda<1\), every nonzero
+supporting normal at \(x\) satisfies
+\(n\cdot z\ge(1-\lambda)h_K(n)>0\). The same strict sign follows from \(x\in z+\intr K\).
+This proves the equivalence of the three formulations. Both problems are invariant under invertible affine
+maps. At a cube vertex the four strict signs in \eqref{eq:normals}
+are prescribed, and the sixteen sign vectors suffice. This gives
+the lower bound in Theorem~\ref{thm:main}.
+
+Write \(|\cdot|\) for Euclidean length. When \(B\subset K\), a line
+with unit generator \(d\) supplies a working orientation at any
+boundary point satisfying
+\begin{equation}\label{eq:cyl}
+                    |x|^2-(d\cdot x)^2<1.
+\end{equation}
+Indeed \(x-(d\cdot x)d\in\intr B\), and \(d\cdot x\ne0\) since
+\(|x|\ge1\). We will retain a little slack in this test.
+
+\subsection{The contact decomposition}
+Here is the symmetric case of John's theorem~\cite{John} in the form
+we use. For \(K=-K\), maximize \(\det A\) over positive semidefinite
+matrices satisfying \(AB\subset K\). The feasible set is compact,
+and an inner ball gives a positive maximum. Polar decomposition allows
+all linear images of \(B\). If \(z+AB\subset K\), symmetry gives
+\(-z+AB\subset K\), and averaging gives \(AB\subset K\).
+Thus the maximum covers translated ellipsoids as well. Transform a
+maximizer to \(B\). Then
+\begin{equation}\label{eq:john}
+ \Id=\sum_{i=1}^m c_i u_i u_i^{T},\qquad
+ 4\le m\le10,\qquad c_i>0,\qquad |u_i|=h_K(u_i)=1 .
+\end{equation}
+
+To prove this, let \(\mathcal U=\{u:|u|=h_K(u)=1\}\), which is
+nonempty by maximality. The cone generated by \(uu^T\),
+\(u\in\mathcal U\), is closed, since its generators have trace one
+and their convex hull is compact. If the identity were outside this
+cone, separation in the trace inner product would give a symmetric
+matrix of positive trace with nonpositive quadratic form on
+\(\mathcal U\). Subtract a small positive multiple of the identity
+to obtain \(A\) with positive trace and strict negativity there.
+For small \(\eps>0\) the support \(|(\Id+\eps A)n|\) is less than
+one uniformly on a neighbourhood of the contacts in the unit sphere,
+by expanding its square. Elsewhere \(h_K(n)-1\) has a positive lower
+bound. This contradicts maximality, since
+\(\det(\Id+\eps A)=1+\eps\tr A+O(\eps^2)>1\).
+The space of symmetric four-by-four matrices has dimension ten.
+In a conical representation with more terms the matrices are
+linearly dependent. Move the coefficients along a dependence
+until one vanishes and repeat. Rank gives \(m\ge4\).
+
+Taking traces and testing on \(u_i\) gives \(\sum c_i=4\) and
+\(c_i\le1\). We have \(K\subset D\) by symmetry and
+\(|x|^2=\sum c_i(u_i\cdot x)^2\le4\) on \(D\). Conversely, any
+body between \(B\) and these slabs is in John position. Indeed,
+for an ellipsoid \(z+AB\) inside the slabs, \(|A^Tu_i|\le1\), so
+\(\tr(AA^T)=\sum c_i|A^Tu_i|^2\le4\). The arithmetic--geometric
+mean inequality for the squared singular values gives \(|\det A|\le1\).
+We will use this converse for examples.
+
+\subsection{Selecting two contacts}
+Take \(c_1\) largest, so \(c_1\ge2/5\). The trace on \(u_1^\perp\)
+is three, shared by at most nine other terms. One contributes at
+least \(1/3\). Relabel it and choose its sign to obtain
+\begin{equation}\label{eq:pair}
+ s=u_1\cdot u_2\ge0,\qquad
+ c_1\ge c_2\ge\frac{1}{3(1-s^2)} .
+\end{equation}
+Testing \eqref{eq:john} on the unit sum bisector gives
+\(c_2(1+s)\le1\), whence \(s\le2/3\). In the orthonormal sum and
+difference bisectors \(e_1,e_2\) we have
+\[
+       u_1,u_2=\sqrt{(1+s)/2}\,e_1\ \pm\sqrt{(1-s)/2}\,e_2 .
+\]
+Put \(W=\operatorname{span}\{e_1,e_2\}^{\perp}\) and let \(\pi_W\)
+be orthogonal projection. We call the first two coordinates the
+\emph{head} and \(\pi_W x\) the \emph{tail}. Set
+\[
+ X=(P,Q,Z)=(|x_1|,|x_2|,|\pi_W x|),\qquad N=P^2+Q^2+Z^2.
+\]
+For \(0\le w\le c_2\) and \(x\in D\),
+\begin{equation}\label{eq:slab}
+ \begin{aligned}
+ \sqrt{(1+s)/2}\,P+\sqrt{(1-s)/2}\,Q&\le1,\\
+ N-w\big((1+s)P^2+(1-s)Q^2\big)&\le4-2w .
+ \end{aligned}
+\end{equation}
+The first inequality combines the two slabs. For the second remove
+weight \(w\) from both terms in \eqref{eq:john} and apply the slabs
+with the remaining nonnegative coefficients.
+
+We keep three further consequences of \eqref{eq:john}. Put
+\(r_i=|\pi_Wu_i|\). Then
+\begin{equation}\label{eq:moments}
+ \begin{aligned}
+ \sum_{i>2}c_i&\le49/15,\qquad \sum_{i>2}c_i r_i^2=2,\\
+ \sum_{i>2}c_i(u_i\cdot y)^2&\ge1
+                       \qquad\text{whenever }|\pi_W y|=1 .
+ \end{aligned}
+\end{equation}
+The mass bound is \(4-2/5-1/3\), and the equality is the trace on
+\(W\). The operator obtained by deleting the first two terms acts as the identity on \(W\), has no
+cross terms between \(W\) and its orthogonal complement, and is
+positive semidefinite there. This proves the last inequality.
+
+\section{Fourteen lines and necessary conditions for failure}\label{sec:family}
+
+\subsection{The two tilted hexagons}
+From now on angles in trigonometric functions and angular distances
+are measured in degrees, unless radians are specified. Fix an
+orthonormal basis of \(W\), and let \(v(\phi)\) be the unit vector
+of angle \(\phi\) in this basis. For a phase \(\gamma\), use the
+fourteen lines generated by the unit vectors
+\begin{equation}\label{eq:family}
+ \begin{gathered}
+ e_1,\ e_2,\\
+ p e_1+\sqrt{1-p^2}\,v(\gamma+30+60j),\qquad 0\le j<6,\\
+ q e_2+\sqrt{1-q^2}\,v(\gamma+60j),\qquad 0\le j<6 .
+ \end{gathered}
+\end{equation}
+Here \(j\) is integral. If \(Z>0\), write \(\theta\in[0,30]\) for the projective angular
+distance from the tail to the nearest of the axes at \(\gamma\),
+\(\gamma+60\), \(\gamma+120\). The distance to the nearest axis
+of the first hexagon is \(30-\theta\). Opposite tail vectors occur
+with the same head in each hexagon. Including both orientations of
+each line therefore allows us to match the head sign and the tail
+orientation separately. For \(Z=0\) set \(\theta=0\).
+
+Choose any \(i\in\{0,\ldots,66\}\) such that
+\(l=i/100\le s\le u=(i+1)/100\), and take \(p=p_i,\ q=q_i\)
+from Table~\ref{tab:tilts}. Both adjacent choices work at a shared
+endpoint. The first numerator is \(4600-20i\) for \(i<27\),
+\(4030+42(i-27)\) for \(27\le i<32\), and \(4235-6(i-32)\)
+thereafter, except at \(i=33\). The second is constant from \(i=34\)
+onwards. At \(i=33\) use \((p,q)=(4236,6016)/10000\).
+
+\begin{table}[htbp]
+\centering
+\caption{Tilt numerators \(p'=10^4p_i\) and \(q'=10^4q_i\).}
+\label{tab:tilts}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrr@{\qquad}rrr@{\qquad}rrr@{\qquad}rrr@{}}
+\toprule
+\(i\)&\(p'\)&\(q'\)&\(i\)&\(p'\)&\(q'\)&
+\(i\)&\(p'\)&\(q'\)&\(i\)&\(p'\)&\(q'\)\\
+\midrule
+ 0 & 4600 & 4610 &  17 & 4260 & 5320 &  34 & 4223 & 6010 &  51 & 4121 & 6010 \\
+ 1 & 4580 & 4650 &  18 & 4240 & 5365 &  35 & 4217 & 6010 &  52 & 4115 & 6010 \\
+ 2 & 4560 & 4690 &  19 & 4220 & 5405 &  36 & 4211 & 6010 &  53 & 4109 & 6010 \\
+ 3 & 4540 & 4730 &  20 & 4200 & 5450 &  37 & 4205 & 6010 &  54 & 4103 & 6010 \\
+ 4 & 4520 & 4770 &  21 & 4180 & 5495 &  38 & 4199 & 6010 &  55 & 4097 & 6010 \\
+ 5 & 4500 & 4810 &  22 & 4160 & 5540 &  39 & 4193 & 6010 &  56 & 4091 & 6010 \\
+ 6 & 4480 & 4850 &  23 & 4140 & 5585 &  40 & 4187 & 6010 &  57 & 4085 & 6010 \\
+ 7 & 4460 & 4895 &  24 & 4120 & 5630 &  41 & 4181 & 6010 &  58 & 4079 & 6010 \\
+ 8 & 4440 & 4935 &  25 & 4100 & 5680 &  42 & 4175 & 6010 &  59 & 4073 & 6010 \\
+ 9 & 4420 & 4975 &  26 & 4080 & 5725 &  43 & 4169 & 6010 &  60 & 4067 & 6010 \\
+10 & 4400 & 5020 &  27 & 4030 & 5770 &  44 & 4163 & 6010 &  61 & 4061 & 6010 \\
+11 & 4380 & 5060 &  28 & 4072 & 5820 &  45 & 4157 & 6010 &  62 & 4055 & 6010 \\
+12 & 4360 & 5105 &  29 & 4114 & 5865 &  46 & 4151 & 6010 &  63 & 4049 & 6010 \\
+13 & 4340 & 5145 &  30 & 4156 & 5910 &  47 & 4145 & 6010 &  64 & 4043 & 6010 \\
+14 & 4320 & 5190 &  31 & 4198 & 5960 &  48 & 4139 & 6010 &  65 & 4037 & 6010 \\
+15 & 4300 & 5230 &  32 & 4235 & 6005 &  49 & 4133 & 6010 &  66 & 4031 & 6010 \\
+16 & 4280 & 5275 &  33 & 4236 & 6016 &  50 & 4127 & 6010 &    &     &      \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Relaxation on closed cells}
+Put \(\kappa=999/1000\) and \(C=100000\). Write
+\(\gridfloor{a}=\lfloor Ca\rfloor/C\) and
+\(\gridceil{a}=\lceil Ca\rceil/C\). Section~\ref{sec:trig} constructs
+bounds \(c_-(j)\le\cos j\le c_+(j)\) on this grid.
+Choose \(0\le j\le29\) integral with \(j\le\theta\le j+1\).
+In the cell \((i,j)\) use
+\[
+ \begin{aligned}
+ A&=\gridfloor{\gridfloor{\sqrt{1-p^2}}\,c_-(30-j)},&
+ B'&=\gridfloor{\gridfloor{\sqrt{1-q^2}}\,c_-(j+1)},\\
+ g&=\gridfloor{\kappa\sqrt{(1+l)/2}},&
+ h&=\gridfloor{\kappa\sqrt{(1-u)/2}},\\
+ w&=\gridfloor{\frac{1}{3(1-l^2)}},&
+ M&=4-2w+\frac{668}{C},\\
+ U&=M-1+w(1+u),&
+ V&=M-1+w(1-l).
+ \end{aligned}
+\]
+All coefficients here are in real units. The linear coefficients and
+\(M\) are stored in units of \(1/C\), and \(U,V\) in units of \(1/C^2\).
+Define the homogeneous quantities
+\[
+ \begin{aligned}
+ H&=\max\{P,Q,pP+AZ,qQ+B'Z\},& G&=gP+hQ,\\
+ E^2&=\frac{N-w\big((1+u)P^2+(1-l)Q^2\big)}{M},&
+ R&=N-H^2 .
+ \end{aligned}
+\]
+Let \(H_*=H_*(x)\) be the largest absolute scalar product of \(x\) with
+a generator in \eqref{eq:family}. By the sign choices above, the two
+hexagons contribute exactly
+\[
+ pP+\sqrt{1-p^2}\,Z\cos(30-\theta),\qquad
+ qQ+\sqrt{1-q^2}\,Z\cos\theta
+\]
+to the maximum, so \(H\le H_*\). The squared distance to the nearest
+line is \(N-H_*^2\le R\).
+
+By \eqref{eq:pair}, \(w\le c_2\). The endpoint choices in
+\eqref{eq:slab} give \(G\le\kappa\) and \(ME^2\le4-2w\) on \(D\).
+Integer multiplication in each row gives
+\(M\kappa^2\ge4-2w\) and \(1<M\), with \(U,V<M\).
+In particular the form \(E^2\) is nonnegative and \(E\le\kappa\)
+on \(D\). If the open cylinders of radius \(\kappa\) miss \(x\in D\),
+we must have
+\begin{equation}\label{eq:necessary}
+ \begin{aligned}
+        R&\ge\kappa^2,\qquad R\ge G^2,\\
+      M H^2&\le UP^2+VQ^2+(M-1)Z^2 .
+ \end{aligned}
+\end{equation}
+The last inequality is \(R\ge E^2\) after clearing \(M\).
+The two homogeneous inequalities locate the possible directions of
+failure. We will use the first inequality to recover the length.
+
+\subsection{Excluding large support}
+
+\begin{claim}\label{cl:large}
+In every one of the \(67\cdot30=2010\) cells, if \(X\ne0\) has
+nonnegative coordinates and satisfies the last two inequalities of
+\eqref{eq:necessary}, then \(H\le(93/100)Z\).
+\end{claim}
+
+\begin{proof}[First proof, by simplicial subdivision]
+Normalize \(P+Q+Z=1\). For each of the four linear forms \(L\)
+in the maximum defining \(H\), form the two quadratics
+\begin{equation}\label{eq:quadratics}
+             L^2+G^2-N,\qquad
+             ML^2-UP^2-VQ^2-(M-1)Z^2 .
+\end{equation}
+All eight must be nonpositive, since \(0\le L\le H\).
+Start with the triangle of the coordinate vectors. On a closed
+triangle with vertices \(v_1,v_2,v_3\), use the following tests.
+\begin{enumerate}
+\item If every \(L\) is at most \((93/100)Z\) at each vertex,
+linearity gives the required conclusion throughout the triangle.
+\item For a quadratic \(q_0\) with associated symmetric bilinear form
+\(B_0\), evaluate \(B_0(v_i,v_j)\) for \(1\le i\le j\le3\).
+If all six values are strictly positive, the triangle contains no
+feasible point. Indeed, for barycentric coefficients \(\lambda_i\),
+\[
+ q_0\left(\sum_i\lambda_i v_i\right)
+       =\sum_{i,j}\lambda_i\lambda_j B_0(v_i,v_j)>0 .
+\]
+If all six are nonpositive, discard this quadratic on all descendants
+by the same expansion.
+\item If neither conclusion has been reached, join the three edge
+midpoints and test all four closed children.
+\end{enumerate}
+The routine \code{triangle} uses common integer numerators at each
+depth. Starting at all \(2010\) roots, it visits \(91\,778\) nodes.
+The first test accepts \(1\,618\) leaves and the strict sign test
+accepts \(67\,718\), with maximum depth \(15\). Thus every branch
+terminates, including those meeting \(Z=0\) or a tie of linear forms.
+\end{proof}
+
+\begin{proof}[Second proof, by concavity on edges]
+For \(X\ne0\) we have \(H>0\). Divide by \(H\) and write the resulting
+coordinates as \((x,y,z)\). We exclude simultaneous nonpositivity
+of \(F_1=1+G^2-N\) and \(F_2=1+E^2-N\) on the slightly larger region
+\[
+ \begin{gathered}
+ 0\le z\le100/93,\\
+ 0\le x\le\min\{1,(1-Az)/p\},\qquad
+ 0\le y\le\min\{1,(1-B'z)/q\}.
+ \end{gathered}
+\]
+Here all forms are evaluated at \((x,y,z)\). These bounds relax
+\(H=1\) to \(H\le1\) while keeping the constant one in \(F_1,F_2\).
+Cut the height interval at the interior values among
+\((1-p)/A,(1-q)/B'\). On each piece the two widths are positive
+and affine, as is checked at the endpoints.
+
+Both functions are concave. Indeed,
+\(g^2+h^2\le\kappa^2(1+(l-u)/2)\le1\), and the matrix of \(E^2\)
+is bounded above by the identity. Suppose both functions are
+nonpositive at a point in the relative interior of a face of
+dimension at least two, allowing the whole piece as a face.
+In its direction space take a nonzero vector orthogonal to
+\(\nabla F_1\), choosing its sign to have nonpositive scalar product
+with \(\nabla F_2\). Each function lies below its tangent plane.
+Moving in that direction therefore preserves both inequalities up to
+the relative boundary. Iteration gives a point on an edge or at a vertex.
+
+Each piece has four edges on each end rectangle and four joining
+corresponding corners. On a segment, strict positivity of the same
+function at both endpoints suffices by concavity. Otherwise bisect
+and test both halves. The routine \code{poly_edge_check} clears a
+common denominator on each initial edge and uses dyadic subdivision.
+It checks \(72\,360\) edge occurrences, ending with \(83\,602\)
+certified segments at maximum depth \(13\). This proves the claim
+by a second computation on the same cell data.
+\end{proof}
+
+\subsection{A finite list of possible tail failures}
+The next step keeps the correlation between angular error, head length
+and tail length. Using their separate worst bounds would enlarge the
+set of possible failures in the phase argument.
+
+\begin{claim}\label{cl:tail}
+There is one list \(\LL\) of \(1156\) triples \((t,d,f)\) such that
+every failure in \(D\) has \(Z>0\) and satisfies, for some triple,
+\begin{equation}\label{eq:tail}
+ \theta\le t,\qquad \frac{\sqrt{P^2+Q^2}}{Z}\le d,\qquad
+ \frac1Z\le\frac{\sqrt R}{\kappa Z}\le f .
+\end{equation}
+The three coordinate maxima of the list are \(8,\ 16569/C,\ 60333/C\),
+respectively.
+\end{claim}
+
+\begin{proof}
+A failure has \(R\ge\kappa^2\), hence \(X\ne0\). Claim~\ref{cl:large}
+and \(H>0\) force \(Z>0\). Normalize by \(Z\), writing
+\(\mu=H/Z\), \(\mu_0=\max\{A,B'\}\) and \(b_*=93/100\).
+Then \(\mu_0\le\mu\le b_*\) and
+\[
+       P/Z\le x(\mu)=\frac{\mu-A}{p},\qquad
+       Q/Z\le y(\mu)=\frac{\mu-B'}{q}.
+\]
+The last condition of \eqref{eq:necessary} implies
+\[
+        J(\mu)=M-1+Ux(\mu)^2+Vy(\mu)^2-M\mu^2\ge0 .
+\]
+The function \(J\) is convex, since \(U>Mp^2\) and \(V>Mq^2\)
+in every cell. At a grid point \(v\) let
+\(\bar x(v)=\gridceil{x(v)}\), \(\bar y(v)=\gridceil{y(v)}\) and use these
+in \(J(v)\) to obtain the upper bound \(\bar J(v)\).
+
+Direct evaluation by \code{endpoint} gives \(\bar J(b_*)<0\) in every cell.
+In \(1731\) cells \(\bar J(\mu_0)<0\) as well, so convexity excludes
+the entire interval. In each of the other \(279\) cells start with
+endpoints \(\mu_0,b_*\). Round their midpoint down to the grid.
+If \(\bar J\) there is negative, replace the upper endpoint by the
+midpoint, and otherwise replace the lower endpoint. Stop at adjacent
+grid indices. At the final upper endpoint \(v_*\) check again that
+\(\bar J(v_*)<0\). Convexity of \(J\) excludes \([v_*,b_*]\).
+Only the two certified endpoint signs are needed for this exclusion.
+The rounded expression need have no monotonicity.
+
+Starting at \(\mu_0\), divide \([\mu_0,v_*]\) into intervals of
+length \(500/C\), shortening the last if necessary. At each grid
+endpoint put
+\[
+ \begin{aligned}
+ D_0(v)&=\gridceil{\sqrt{\bar x(v)^2+\bar y(v)^2}},\\
+ F_0(v)&=\gridceil{\kappa^{-1}
+       \gridceil{\sqrt{1+\bar x(v)^2+\bar y(v)^2-v^2}}}.
+ \end{aligned}
+\]
+For \([\alpha,\beta]\) output
+\[
+       \big(j+1,\ D_0(\beta),\ \max\{F_0(\alpha),F_0(\beta)\}\big).
+\]
+Indeed \(x,y\) are nonnegative and increasing on the interval, and
+\[
+ R/Z^2\le 1+x(\mu)^2+y(\mu)^2-\mu^2 .
+\]
+The right side before rounding is convex because
+\(p^{-2}+q^{-2}>1\). Its endpoint bounds therefore suffice.
+The lower bound in \eqref{eq:tail} follows from \(R\ge\kappa^2\).
+Taking the union of the outputs of \code{envelope} over all cells
+gives the stated count and maxima. Rows \(0\) through \(16\) yield
+no triples, so for these rows every phase works.
+\end{proof}
+
+\section{Adaptive phase selection and the moment contradiction}\label{sec:phase}
+
+\subsection{Good lines from projected contacts}
+Work on the projective circle of lines in \(W\), of circumference
+\(180\). Call a line \(\ell\) \emph{bad} if there are \(x\in D\)
+with \(Z>0\) and \((t,d,f)\in\LL\) such that
+\begin{equation}\label{eq:bad}
+ \dist_{\mathrm{ang}}(\pi_Wx,\ell)\le t,\qquad
+ \frac{\sqrt{P^2+Q^2}}{Z}\le d,\qquad \frac1Z\le f .
+\end{equation}
+Here the distance is the smaller angle between unoriented lines.
+All other lines are \emph{good}. The definition makes no reference
+to \(\gamma\). Three good lines spaced by \(60\) suffice. Take them
+as the axes of the second hexagon in \eqref{eq:family}. By
+\eqref{eq:tail}, any missed point would witness badness of a nearest
+one of these lines.
+
+Set \(\rho_0=0\). For \(1\le a\le60\) integral, let \(\rho_a\)
+be the least grid point \(r\) in \([0,1]\) for which
+\begin{equation}\label{eq:threshold}
+ r\,c_-(a+t)>f+d\,\gridceil{\sqrt{1-r^2}}
+                  \qquad\text{for all }(t,d,f)\in\LL .
+\end{equation}
+If there is no such point put \(\rho_a=1+1/C\). The predicate is
+monotone in \(r\), and the thresholds are nondecreasing in \(a\).
+Assign contact \(i>2\) the largest \(a\) with \(\rho_a\le r_i\).
+When \(a=0\) use no arc. Otherwise the closed arc about the line
+of \(\pi_Wu_i\) of half-length \(a\) consists of good lines. In fact
+a witness to \eqref{eq:bad} there would give
+\[
+ \frac{|u_i\cdot x|}{Z}
+ \ge r_i\cos(a+t)-d\sqrt{1-r_i^2}> f\ge\frac1Z,
+\]
+by the triangle inequality for angles, Cauchy--Schwarz on the head
+and \eqref{eq:threshold} at \(r=\rho_a\). This contradicts the slab
+of \(u_i\).
+
+Three useful values are
+\[
+ \rho_{30}=77554/C,\qquad \rho_{48}=99969/C,\qquad
+ \rho_{49}=1+1/C .
+\]
+At least one arc has half-length at least \(30\). Otherwise
+\(\sum_{i>2}c_i r_i^2<(49/15)\rho_{30}^2\le2\), contrary to
+\eqref{eq:moments}. The last comparison is the integer test
+\(49\rho_{30}^2\le30\).
+
+\subsection{A longest component}
+Let \(\mathcal A\) be the union of the closed arcs. If
+\(\mathcal A\cap(\mathcal A-60)\cap(\mathcal A-120)\ne\varnothing\),
+any point of this intersection supplies the desired phase. This is
+a finite interval intersection test. In particular a component of
+length at least \(120\) suffices.
+
+Assume henceforth that the intersection is empty. Centre a longest
+component at zero, so it is \([-L,L]\) with \(30\le L<60\).
+Write \(h_0=\lfloor L\rfloor\). The closed interval
+\[
+                           [120-L,60+L]
+\]
+is disjoint from \(\mathcal A\), since subtracting \(60\) and
+\(120\) from any of its points gives two members of \([-L,L]\).
+We already have the two good lines at \(-30\) and \(30\).
+Their missing partner is the line at \(90\), perpendicular to
+the central line of the component.
+
+Suppose this line is bad. Fix \emph{one} witness \(x,(t,d,f)\) in
+\eqref{eq:bad} for this line and put \(y=x/Z\). Thus
+\(|\pi_W y|=1\). For a contact of assigned radius \(a\), the distance
+of its projected line from zero is at most
+\begin{equation}\label{eq:T}
+ T(h_0,a)=
+ \begin{cases}
+ 90,&a=0,\\
+ 120-h_0-a,&a>0,\ h_0+a\le60,\\
+ h_0+1-a,&a>0,\ h_0+a>60 .
+ \end{cases}
+\end{equation}
+A zero projection may be given any centre. For a positive arc,
+maximality gives \(a\le h_0\). An arc in the chosen component has
+centre distance at most \(L-a\). Any other arc lies on one side
+between that component and the forbidden interval. It requires
+\(2a\le120-2L\), and its centre distance is at most \(120-L-a\).
+This latter bound also dominates \(L-a\). If \(h_0+a>60\) only
+the inside case is possible, giving \eqref{eq:T}.
+
+\subsection{Combining the two second moments}
+For \(30\le h_0\le59\), \(0\le a\le h_0\) and \(\rho_a\le1\), put
+\[
+ b=\min\{1,\rho_{a+1}\},\qquad v=\gridceil{\sqrt{1-\rho_a^2}}.
+\]
+Define
+\begin{equation}\label{eq:W}
+ W_{h_0,a}=\max_{(t,d,f)\in\LL}
+ \min\big\{f,\ b\,c_+\big(\max\{0,90-T(h_0,a)-t\}\big)+vd\big\}.
+\end{equation}
+Every contact in this class satisfies
+\[
+                r_i\le b,\qquad |u_i\cdot y|\le W_{h_0,a}.
+\]
+Indeed the slab gives \(|u_i\cdot y|\le1/Z\le f\). The tail of
+\(y\) is within \(t\) of \(90\), so its angular distance to the
+projected contact is at least \(90-T(h_0,a)-t\). Its head has
+length at most \(d\), while the head of the contact has length at
+most \(v\). These are the two bounds inside the minimum.
+Taking the maximum gives an estimate usable for any witness.
+
+A long projection increases the trace on \(W\). If its line is close
+to zero, it contributes little in the direction of the putative
+failure at \(90\). To use both restrictions, combine the trace and
+the moment in direction \(y\) with multiplier \(n/100\) from
+Table~\ref{tab:mult}. The same \(n\) applies to every contact once
+\(h_0\) is fixed.
+
+\begin{table}[htbp]
+\centering
+\caption{Multipliers and the number of pairs \((h_0,a)\) in each range.}
+\label{tab:mult}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\(h_0\)&30&31&32--33&34--36&37--39&40--41&42--44\\
+\(n\)&0&10&20&40&65&90&115\\
+Pairs&31&32&67&108&117&83&132\\
+\midrule
+\(h_0\)&45--47&48--50&51--54&55--56&57&58&59\\
+\(n\)&140&160&180&200&215&225&240\\
+Pairs&141&147&196&98&49&49&49\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{claim}\label{cl:moment}
+For the \(1299\) admissible pairs \((h_0,a)\),
+\begin{equation}\label{eq:ratio}
+ \frac{49(100b^2+nW_{h_0,a}^2)}{15(200+n)}
+ \le \frac{159\,913\,803}{160\,000\,000}<1 .
+\end{equation}
+The maximum is attained at \((30,30)\).
+\end{claim}
+
+\begin{proof}
+For each \(a=1,\ldots,60\) use binary search on indices between \(0\)
+and \(C+1\) in \eqref{eq:threshold}. At each returned index at most
+\(C\) check success for the full list. In every case check failure
+of the predicate at the predecessor, including at \(C\) when the
+returned index is \(C+1\). Check the order of the thresholds.
+These are the routines \code{thresholds} and \code{validate_thresholds}.
+
+For each \(h_0\) and each \(0\le a\le h_0\), skip only \(\rho_a>1\).
+Evaluate \eqref{eq:T} and \eqref{eq:W} with \(b=B_0/C\) and
+\(W_{h_0,a}=Z_0/C^2\). The numerator and denominator for the
+comparison in \code{mass_bound} are
+\[
+       49(100B_0^2 C^2+nZ_0^2),\qquad 15(200+n)C^4.
+\]
+The first is strictly smaller in each case. Comparing the ratios
+by exact arithmetic in \code{moment_checks} gives the stated maximum.
+At \((30,30)\), \(n=0\) and the ratio is \(49\rho_{31}^2/30\).
+\end{proof}
+
+\begin{proof}[Conclusion of the cylinder argument]
+For every \(i>2\), Claim~\ref{cl:moment} gives
+\[
+              100r_i^2+n(u_i\cdot y)^2<\frac{15(200+n)}{49}.
+\]
+Multiply by \(c_i\) and sum. By \eqref{eq:moments},
+\[
+ 200+n\le\sum_{i>2}c_i\big(100r_i^2+n(u_i\cdot y)^2\big)
+ <\frac{15(200+n)}{49}\sum_{i>2}c_i\le200+n .
+\]
+The contradiction proves that \(90\) is good. Thus in either case
+there are three good lines spaced by \(60\). With this one phase,
+\(N-H_*^2<\kappa^2\) on all of \(D\). This proves the first inclusion
+of Theorem~\ref{thm:main} and, by \eqref{eq:cyl}, the illumination bound.
+\end{proof}
+
+\subsection{One shift length and one contraction factor}
+
+\begin{proof}[Proof of the second inclusion of Theorem~\ref{thm:main}]
+The orthogonal projection step has length \(H_*\), which can be
+small near the origin. To replace it by a fixed step on all of \(K\)
+we first prove the homogeneous estimate
+\begin{equation}\label{eq:coarse}
+                         N\le\frac{51}{20}H_*^2 .
+\end{equation}
+Except at the origin, normalize \(H_*=1\) and write \(z=Z\) in
+these units. We have \(P,Q\le1\). Table~\ref{tab:tilts} gives
+\(40/100\le p\le46/100\) and \(46/100\le q\le6016/10000\).
+Both angular errors are at most \(30\), and at least one is at
+most \(15\). Thus
+\[
+ \begin{gathered}
+       40P+76z\le100,\qquad 46Q+69z\le100,\\
+       40P+85z\le100\quad\text{or}\quad 46Q+77z\le100 .
+ \end{gathered}
+\]
+For example \(100^2(1-(46/100)^2)c_-(30)^2\ge76^2\).
+The other three comparisons use the same squaring test at the
+corresponding upper tilt and angle. In particular \(z\le100/77\).
+
+For \(z\le18/25\) we have \(N\le2+(18/25)^2<51/20\).
+For \(18/25\le z\le1\) the second line above gives
+\[
+           N\le 1+z^2+\left(\frac{100-bz}{a}\right)^2
+       \quad\text{for }(a,b)=(40,85)\ \text{or }(46,77).
+\]
+For each pair the right side is convex and at most \(51/20\)
+at both endpoints. For \(z\ge1\) the first line gives
+\[
+                  N\le(24/40)^2+(31/46)^2+(100/77)^2<51/20 .
+\]
+This proves \eqref{eq:coarse}.
+
+Return to the original scale, take \(x\in K\), and orient a generator
+\(d\) so that \(d\cdot x=H_*\). Put \(T=4/5\).
+If \(H_*\ge T\), then \(x-H_*d\in\kappa B\subset\kappa K\).
+Interpolate between \(x\) and this point. Since \(H_*\le|x|\le2\),
+\[
+      \norm{x-Td}_K\le1-(1-\kappa)\frac{T}{H_*}
+                  \le1-(1-\kappa)\frac{T}{2}=\frac{2499}{2500}.
+\]
+If \(0\le H_*\le T\), use \eqref{eq:coarse} and convexity in \(H_*\)
+on this interval to obtain
+\[
+ \begin{aligned}
+ |x-Td|^2&\le(51/20)H_*^2-2TH_*+T^2\\
+         &\le(31/20)T^2=124/125<(2499/2500)^2.
+ \end{aligned}
+\]
+Since \(B\subset K\), this also suffices. The scalar comparisons
+are checked in \code{uniform_step}.
+\end{proof}
+
+\section{Exact rational trigonometric enclosures}\label{sec:trig}
+
+All the angular tests use only integer angles from \(0\) to \(90\).
+We give the construction of \(c_-\) and \(c_+\) so that the precision
+of the argument can be checked using integers alone.
+
+Let \(T_j(\cos z)=\cos(jz)\) be the Chebyshev polynomials. By the
+addition formulas,
+\[
+       T_5(x)=16x^5-20x^3+5x,\qquad T_3(x)=4x^3-3x .
+\]
+For \(x=\cos z\) in \([999/1000,1]\) with \(0\le z\le90\) we have
+\(z<3\). Indeed the chord of sine on \([0,30]\) gives
+\(\sin(3/2)\ge(3/2)/60=1/40\), hence
+\(\cos3=1-2\sin^2(3/2)<999/1000\). Now
+\[
+       \Phi(x)=\big(4T_3(T_5(x))^2-2\big)^2-3
+              =4\cos^2(30z)-3
+\]
+is strictly increasing in \(x\) there. Integer evaluation gives
+\(\Phi(999/1000)<0<\Phi(1)\). The unique root is \(\cos1^\circ\)
+by \(\cos30^\circ=\sqrt3/2\) and the range \(0\le30z<90\).
+
+Set \(D_0=10^{60}\). In \code{t15sign} the sign at \(k/D_0\) is
+the sign of \(D_0^{60}\Phi(k/D_0)\). Bisect on this grid to adjacent
+indices, obtaining an enclosure of width \(10^{-60}\) for \(\cos1^\circ\).
+Write \(l_j,u_j\) for lower and upper integer numerators at denominator
+\(D_0\), starting with \(l_0=u_0=D_0\) and the bracket for \(j=1\).
+The recurrence for \(\cos((j+1)^\circ)\) gives outward rounding by
+\[
+ \begin{aligned}
+ l_{j+1}&=\left\lfloor 2l_1l_j/D_0\right\rfloor-u_{j-1},\\
+ u_{j+1}&=\left\lceil 2u_1u_j/D_0\right\rceil-l_{j-1}
+                    \qquad(1\le j<90).
+ \end{aligned}
+\]
+The routine \code{trig} checks positivity of all lower factors used
+in products and \(l_{90}\le0\le u_{90}\). Set both endpoints at
+\(90\) to zero. Finally round outwards to denominator \(C\) and
+intersect with \([0,1]\). This yields all \(91\) rational intervals.
+Only the grid angles require numerical enclosures. The phase itself
+may depend on real contact data.
+
+\section{Lifting from dimension three and weak signs}\label{sec:lift}
+
+\subsection{Eight directions in dimension three}
+We will lift each of eight directions in a projection to two directions
+in four-space. For completeness we give the three-dimensional input.
+The result is due to Lassak~\cite{Las}. The proof below adapts the
+minimum parallelotope and contact-face shears of
+Prymak~\cite[Lemmas~3--4 and Proposition~5]{Pry}.
+The point of the shears is that a median-coordinate step in a cube
+leaves only finitely many potential obstructions once the nonvertex
+points of an inscribed cross-polytope are interior.
+
+\begin{lemma}[Lassak]\label{lem:three}
+Every centrally symmetric three-dimensional convex body can be
+illuminated by eight directions.
+\end{lemma}
+
+\begin{proof}
+Write \(P=K^\circ=\{u:h_K(u)\le1\}\). Choose three columns in \(P\)
+maximizing the absolute determinant, and change coordinates dually
+so that the columns become the coordinate vectors. The maximum
+determinant in modulus is now one. Replacing one column and then
+two gives, for \(u,v\in P\),
+\[
+           |u_i|\le1,\qquad |u_iv_j-u_jv_i|\le1\quad(i\ne j).
+\]
+By polarity \(B_1^3\subset K\subset[-1,1]^3\).
+
+\smallskip
+\noindent\emph{Placing the contact faces.}
+Write \(F_i=P\cap\{u:u_i=1\}\). We can arrange
+\(e_i\in\ri F_i\) for all \(i\). Choose \(v\in\ri F_i\), put
+\(d=v-e_i\), and set \(M_t=\Id+tde_i^T\) for \(0<t<1\).
+Since \(d_i=0\), this map has determinant one and inverse
+\(\Id-tde_i^T\). Replace \(P\) by \(M_t^{-1}P\) and \(K\) by
+\(M_t^T K\). The images \(M_t e_j\) lie in \(P\), so the coordinate
+columns still realize the maximum in the new polar. The new
+\(i\)-face maps onto \(F_i\), and \(M_te_i\) lies in its relative
+interior.
+
+For \(j\ne i\), both \(u_j\) and \(u_j-d_j u_i\) are at most one
+on \(P\), the latter by the minor bound with \(v\). Since the new
+\(j\)-coordinate of \(M_t^{-1}u\) is a strict convex combination of
+these two quantities, the new \(j\)-face maps onto
+\[
+                      F_j\cap\{u:u_j-d_j u_i=1\}.
+\]
+This is a face of \(F_j\) containing \(e_j\), hence is all of \(F_j\)
+if \(e_j\in\ri F_j\). Processing the three indices proves the assertion.
+
+No \(u\in P\) can now have two coordinates of modulus one. Otherwise
+replace \(u\) by \(-u\) if necessary so that \(u_i=1,\ |u_j|=1\).
+Extending in \(F_i\) slightly past \(e_i\) gives
+\(e_i-\eps(u-e_i)\in P\). Its minor with \(u\) in rows \(i,j\)
+has modulus \(1+\eps\), a contradiction. Thus every nonvertex
+point of \(B_1^3\) belongs to \(\intr K\). Indeed equality
+\(u\cdot x=1\) with \(\norm{x}_1\le1\) would require modulus one
+in every coordinate of \(u\) on the support of \(x\).
+
+\smallskip
+\noindent\emph{Removing the exceptional points.}
+For a sign vector \(a\) consider its open shadow
+\(\intr K+(0,\infty)a\). A point \(x\) is outside this set exactly
+when some \(u\in P\) satisfies \(u\cdot x\ge1,\ u\cdot a\le0\).
+For the forward implication, an upper separating functional must
+be nonpositive on the ray, and we normalize its support on \(K\)
+to one. The reverse implication follows by evaluating \(u\) on the
+shadow.
+
+We arrange that the eight shadows cover all signed axes and signed
+coordinate pairs. Write \(f=\pm e_i\pm e_j\), with \(e_k\) the
+remaining axis. If \(f\) is missed, for each choice \(a=f\pm e_k\) separation
+gives \(u\cdot f\ge1\) and \(u\cdot f\pm u_k\le0\). Thus
+\(u\cdot f=1\) and \(u_k=\mp1\), since \(|u_k|\le1\). Negating the point on
+the negative face, we see that \(u\cdot f\) takes both values
+\(-1,1\) on \(F_k\). If \(e_k\) is missed, test \(e_k+f\) and
+\(e_k-f\). On \(F_k\) this gives values at most \(-1\) and at least
+\(1\). In either case the range there is exactly \([-1,1]\), since
+the minor bound in rows \(k,i\) and \(k,j\) gives width at most
+one in each free coordinate.
+
+Choose \(v\in\ri F_k\) with \(v\cdot f>0\) and shear at \(k\)
+as above. The new face is \(F_k-t(v-e_k)\), so its maximum on
+\(f\) is strictly less than one. Now \(f-e_k\) works at \(f\),
+since a separator would require \(u\cdot f\ge1\) and
+\(u_k\ge u\cdot f\), impossible on the new face. Likewise \(e_k-f\)
+works at \(e_k\), and the negatives work by symmetry. All earlier
+successes persist for small \(t>0\) by openness, keeping a working
+step for each point. The relative interior conditions persist as
+well. Repeating for a missed point terminates because the list is finite.
+
+\smallskip
+\noindent\emph{The median step.}
+For a point in the cube order the coordinate magnitudes as
+\(\alpha\ge\beta\ge\gamma\). Subtract \(\beta\) times a matching
+sign vector. The residual has \(1\)-norm
+\((\alpha-\beta)+(\beta-\gamma)=\alpha-\gamma\le1\).
+For \(\beta>0\) it can be a cross-polytope vertex only at original
+magnitudes \((1,1,0)\). If \(\beta=0\), the point is interior to
+\(K\) or a signed axis point. The exceptional boundary points are
+covered by the shadows just constructed.
+\end{proof}
+
+\subsection{A common weak sign}
+Call a nonzero vector \(v\) \emph{admissible} for \(K\) if at each
+\(x\in\partial K\) the supporting normals \(n\) satisfy either
+\(n\cdot v\ge0\) for all \(n\), or \(n\cdot v\le0\) for all \(n\).
+The choice of sign may depend on \(x\).
+
+\begin{theorem}\label{thm:sign}
+If \(K\) is a centrally symmetric four-dimensional convex body with
+an admissible vector, then \(I(K)\le16\). In particular this holds if
+all fibres over the boundary of a projection along a line have positive
+length, or if \(K\) has a nontrivial segment as a Minkowski summand.
+\end{theorem}
+
+\begin{proof}
+Project along \(v\) onto a complement with image \(L\), using height
+in units of \(v\). By Lemma~\ref{lem:three} and the compactness
+argument in Section~\ref{sec:prelim}, there are eight horizontal
+labels and a common \(\tau>0\) such that for every \(y\in L\)
+some label \(d\) gives \(y-\tau d\in\intr L\).
+
+Every interior base point has an interior lift. To see this, start
+with the projection of an interior point of \(K\), extend the segment
+to the target slightly past it in \(L\), lift the far endpoint, and
+interpolate. If the target is the initial projection its lift is
+already known. Suppose all heights in \(K\) have modulus at most
+\(A\). For any \(x=(y,z)\in\partial K\), an interior lift of
+\(y-\tau d\) thus gives a working label \((d,h)\) at \(x\) with
+\(|h|\le2A/\tau\). By admissibility, replacing \(h\) by one of
+\(\pm(1+2A/\tau)\) can only increase the scalar products in
+\eqref{eq:normals}. Both choices for each of the eight horizontal
+labels suffice.
+
+Interior fibres always have positive length by the lift just proved.
+At a point of a nondegenerate fibre one can move a positive distance
+in one of the two vertical directions while staying in \(K\).
+All supporting normals therefore have the required weak sign.
+A segment summand gives such a fibre over every base point in the
+projection along the segment.
+\end{proof}
+
+\subsection{Spanning directions, belt polytopes and zonoids}
+
+\begin{proposition}\label{prop:span}
+If four admissible vectors \(v_1,\ldots,v_4\) span \(\R^4\), then
+the sixteen signed sums \(\sum_i\eps_i v_i\), \(\eps_i\in\{-1,1\}\),
+illuminate \(K\). Central symmetry is unnecessary for this assertion.
+\end{proposition}
+
+\begin{proof}
+At a given boundary point choose each sign to make the corresponding
+term nonnegative on every supporting normal. For each nonzero normal
+at least one term is strictly positive by spanning. Apply
+\eqref{eq:normals}.
+\end{proof}
+
+The illumination bounds for belt bodies and zonoids have a classical
+literature, including sharper estimates away from parallelotopes
+\cite{BMS,BM,Bez}. We give direct proofs of the spanning property
+to identify the geometric condition used here.
+
+\begin{corollary}\label{cor:belt}
+A four-polytope in which every edge of every two-face has a parallel
+mate in that face is illuminated by sixteen directions. The same
+bound holds for every four-dimensional zonoid.
+\end{corollary}
+
+\begin{proof}
+\emph{Belt polytopes.}
+Fix an edge direction \(v\) and project along it. The chosen edge
+is the entire fibre over a projected vertex, since an exposing
+functional for it annihilates \(v\). Suppose a projected vertex
+has an edge as fibre. Over any incident projected edge, the inverse
+face is exposed by lifting a functional exposing the projected edge.
+It has dimension at most two by the dimension of the kernel, and
+at least two since it contains the original fibre and projects onto
+a segment. In this polygon the fibre has a parallel mate. The two
+parallel edges lie on opposite supporting lines, so the mate is the
+fibre over the other endpoint.
+
+This propagates to every vertex of the projection. Indeed, orient
+the edges of a polytope towards increasing values of a generic
+linear functional. Every vertex other than the maximizer has a
+rising incident edge, since its tangent cone is generated by the
+incident edges, as seen by taking a small transverse section of
+the cone. Hence the vertex graph is connected. Convex combinations
+of the vertex fibres now give positive length over the whole
+projection. It follows that \(v\) is admissible. The edge directions
+span by connectivity and full dimension, so
+Proposition~\ref{prop:span} applies. The same proof of admissibility
+works whenever a body has nondegenerate fibres in four spanning
+directions.
+
+\smallskip
+\noindent\emph{Zonoids.}
+Centre the zonoid and approximate it in Hausdorff distance by
+centred sums of segments, with support functions
+\[
+               h_j(n)=\sum_k b_{jk}|n\cdot v_{jk}|,
+            \qquad b_{jk}\ge0,\quad |v_{jk}|=1 .
+\]
+The functions converge uniformly on the sphere to \(h_K\), and
+\(\sum_k b_{jk}\le\sum_{i=1}^4 h_j(e_i)\) is uniformly bounded,
+say by \(M_0\). For normals \(n,m\) supporting at the same point,
+\(h_K(n)+h_K(m)=h_K(n+m)\). Thus the weighted sums of the continuous
+nonnegative functions
+\[
+          \Delta_{n,m}(v)=|n\cdot v|+|m\cdot v|-|(n+m)\cdot v|
+\]
+tend to zero for each such pair.
+
+If all admissible unit vectors lay in a proper subspace, take a
+unit vector \(a\) perpendicular to it. For \(0<\eta\le1\), every
+point of the compact set \(\{v:|v|=1,\ |a\cdot v|\ge\eta\}\)
+violates the sign condition. It therefore has \(\Delta_{n,m}(v)>0\)
+for some pair of normals supporting at a common point. By a finite
+subcover, a finite sum of these defects is bounded below by a positive
+constant on that set. The total weight of the \(v_{jk}\) there
+tends to zero. On the complement \(|a\cdot v_{jk}|<\eta\), so
+\(h_K(a)\le\eta M_0\). Sending \(\eta\) to zero contradicts the
+existence of an inner ball. Proposition~\ref{prop:span} now applies.
+\end{proof}
+
+\section{Quantitative neighbourhoods of four model bodies}\label{sec:models}
+
+For origin-symmetric bodies let \(d(K,L)\) be the centred multiplicative
+Banach--Mazur distance, the infimum of \(R\ge1\) for which
+\(L\subset AK\subset RL\) with \(A\) invertible. The infimum is
+attained, since fixed inner and outer balls bound both the maps and
+their inverses along a minimizing sequence. We may equivalently use
+\(R^{-1}L\subset AK\subset L\). Reversing inclusions by polarity
+and using \(A^{-T}\) gives \(d(K,L)=d(K^\circ,L^\circ)\).
+This transfers distance tests without requiring any equality between
+illumination numbers of polar bodies.
+
+For a finite family \(\mathcal D\) of nonzero labels put
+\[
+ \delta_L(\mathcal D)=
+       \max_{x\in L}\min_{d\in\mathcal D}\min_{t\in\R}\norm{x-td}_L .
+\]
+The minimum along a line exists by coercivity, and distance to a line
+is continuous. If \(\delta_L(\mathcal D)\le r\) and \(d(K,L)<1/r\),
+then \(rL\subset\intr(AK)\) in the second normalization. A boundary
+point of \(AK\) therefore reaches the interior with a nonzero step
+along one of these lines. Eight lines suffice for sixteen directions.
+
+\subsection{The Euclidean ball and equality in the radius test}
+
+\begin{theorem}\label{thm:ball}
+For every centrally symmetric four-dimensional convex body \(K\)
+we have
+\[
+ \begin{aligned}
+ d(K,B)^2\le 8/(6-\sqrt2)&\quad\Longrightarrow\quad I(K)\le16,\\
+ d(K,B)^2\le 2&\quad\Longrightarrow\quad I(K)\le24 .
+ \end{aligned}
+\]
+A pair of planar octagons with rational vertices gives the squared
+distance bound \(116/67\) for sixteen directions, with a rotation
+allowed at equality.
+\end{theorem}
+
+\begin{proof}
+Let \(\mathcal D\) be an antipodal family of unit vectors with covering
+cosine \(c=\min_{|u|=1}\max_{d\in\mathcal D}u\cdot d>0\).
+In coordinates with \(B\subset K\subset RB\), the squared distance
+of \(x\) to the nearest line is at most \(|x|^2(1-c^2)\).
+Thus \(R^2(1-c^2)<1\) suffices by \eqref{eq:cyl}.
+
+For sixteen directions use a regular octagon in each of two orthogonal
+planes. One projection of a unit vector has length at least \(1/\sqrt2\),
+and the nearest octagon vertex in that plane is within \(22.5^\circ\).
+Equal projection lengths and gap bisectors in both planes attain the
+bound. Hence \(c^2=\cos^2(22.5^\circ)/2=(2+\sqrt2)/8\).
+For a rational choice take the four quarter turns of each of
+\((1,0)\) and \((20,21)/29\) in each plane. The largest gap has
+cosine \(20/29\), so \(c^2=(1+20/29)/4=49/116\).
+
+For twenty-four directions take the vertices of the unit circumradius
+\(24\)-cell, \((\pm e_i\pm e_j)/\sqrt2\), \(i<j\).
+For sorted magnitudes \(a\ge b\ge c'\ge d'\) of a unit vector the
+largest scalar product is \((a+b)/\sqrt2\), and
+\[
+                     1\le a^2+3b^2\le(a+b)^2.
+\]
+Equality throughout requires either \(b=0\) or \(a=b=c'=d'=1/2\).
+Thus the covering radius is exactly \(45^\circ\).
+
+In each case the worst radial directions form a finite set. For
+\(R^2(1-c^2)=1\) put \(S=\{u\in S^3:Ru\in K\}\).
+The boundary of this closed set relative to \(S^3\) is closed with
+empty interior. Rotate the worst directions off that boundary.
+For each direction the allowed rotations form an open dense set,
+since small rotations move a fixed unit vector through a neighbourhood
+on the sphere. Finitely many such sets have dense intersection.
+
+The only possible failure of the strict cylinder test occurs at
+\(Ru\) with \(u\) a rotated worst direction. If \(u\notin S\) this
+point is absent. Otherwise an entire spherical patch about \(Ru\)
+belongs to \(K\). Differentiating along the patch shows that every
+supporting normal at \(Ru\) annihilates the tangent space, hence
+is a positive multiple of \(u\). A label with \(u\cdot d\ge c>0\)
+works by \eqref{eq:normals}. Substituting the three values of \(c^2\)
+proves the claims.
+\end{proof}
+
+\subsection{The cube, cross-polytope and regular 24-cell}
+Write \(Q_4=\Qb=[-1,1]^4\), \(C_1=\Cb\) and \(F=Q_4\cap 2C_1\).
+For \(s\in\{-1,1\}^4\) let \(\chi(s)=\prod_i s_i\).
+
+\begin{theorem}\label{thm:poly}
+A centrally symmetric four-dimensional body \(K\) satisfies
+\(I(K)\le16\) if it meets any one of the conditions
+\[
+        d(K,Q_4)<2,\qquad d(K,C_1)<3/2,\qquad d(K,F)<4/3 .
+\]
+The eight lines for each model in the proof have respective maximum
+distances \(1/2,\ 2/3,\ 3/4\) in the model norm.
+\end{theorem}
+
+\begin{proof}
+We prove the upper estimates here and give the matching witnesses
+in Proposition~\ref{prop:sharp}.
+
+\smallskip
+\noindent\emph{Cube.}
+From any point of \(Q_4\) subtract half a matching sign vector,
+with arbitrary signs at zeros. The residual lies in \(\tfrac12 Q_4\).
+
+\smallskip
+\noindent\emph{Cross-polytope.}
+Use the eight signed coordinate vectors and the eight sign vectors
+with \(\chi(s)=1\). For \(x\in C_1\) set \(m=\norm{x}_1\) and order
+the magnitudes \(a\ge b\ge c\ge d\). Removing the largest coordinate
+saves \(a\) in norm. A positive-parity sign vector matching the three
+largest coordinates with step \(c\) saves at least \(2c\), since the
+last coordinate costs at most \(c\) more. As
+\[
+                   m\le2a+2c\le3\max\{a,2c\},
+\]
+one of these operations leaves norm at most \(2m/3\le2/3\).
+
+\smallskip
+\noindent\emph{Regular \(24\)-cell.}
+The vertices of \(F\) are the signed coordinate pairs
+\(\pm e_i\pm e_j\), \(i<j\). Indeed, in each orthant the cube cut
+by the sum bound has integral vertices. Two fractional coordinates
+permit an exchange, and a single fractional coordinate cannot make
+the sum bound tight. A point with fewer than two unit entries among
+these candidates is a midpoint in the full body, and each signed
+pair exposes itself. We have
+\(\norm{x}_F=\max\{\norm{x}_\infty,\norm{x}_1/2\}\).
+
+Use the eight labels \((0,\pm1,\pm1,\pm1)\) and the eight
+\((2s_1,s_2,s_3,s_4)\) with \(\chi(s)=1\). Distinguish the first
+magnitude \(a\), and order only the remaining magnitudes \(b\ge c\ge d\).
+Their domain is
+\[
+       0\le a\le1,\qquad 1\ge b\ge c\ge d\ge0,\qquad a+b+c+d\le2 .
+\]
+For \(12a-4c-4d\le3\) choose a matching first-family label. After
+changing signs and ordering coordinates it is \(D=(0,1,1,1)\).
+For \(12a-4c-4d\ge3\), match the first coordinate and the two
+largest remaining coordinates with a second-family label.
+It suffices to test \(D=(2,1,1,-1)\), since a matching last sign
+can only decrease the norm of the residual at any nonnegative step.
+
+Each closed chamber has eight bounding inequalities. Intersect every
+four bounding hyperplanes, discarding singular systems and infeasible
+solutions. This finds every vertex, since at a vertex the active
+normals span four-space. For each resulting \(x=(a,b,c,d)\), compute
+\[
+             m_D(x)=\min_{0\le k\le12,\ k\in\mathbb Z}
+                              \norm{x-(k/12)D}_F .
+\]
+The routines \code{vertices} and \code{chamber_check} give
+\begin{center}
+\small
+\begin{tabular}{@{}lcrrr@{}}
+\toprule
+Chamber & \(D\) & Systems & Vertices & \(m_D(x)=3/4\)\\
+\midrule
+\(12a-4c-4d\le3\)&\((0,1,1,1)\)&70&11&1\\
+\(12a-4c-4d\ge3\)&\((2,1,1,-1)\)&70&10&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every other minimum is smaller. For a convex combination of vertices
+take the same convex combination of their step lengths. The common
+label \(D\) on the chamber makes the new residual a convex combination
+of residuals, so the bound \(3/4\) holds throughout. Restoring the
+actual last sign in the second family preserves the bound. This
+finishes all three upper estimates.
+\end{proof}
+
+\subsection{A neighbourhood of the orthogonal contact case}
+If four orthogonal contact lines are known, the entire intersection
+of their slabs is a cube. The following choice works even when the
+inner ball is slightly smaller.
+
+\begin{theorem}\label{thm:sandwich}
+Suppose that in some linear coordinates
+\[
+         rB\subset K\subset Q_4,\qquad r>0,\qquad
+                         r^2>\frac{30726}{34225}.
+\]
+Then \(I(K)\le16\). In particular the class \(B\subset K\subset Q_4\)
+has sharp upper bound sixteen.
+\end{theorem}
+
+\begin{proof}
+For each sign vector \(s\) attach its signs to the coordinate
+magnitudes
+\[
+       \frac{(59,40,40,40)}{91}\quad\text{if }\chi(s)=1,
+       \qquad
+       \frac{(13,20,20,20)}{37}\quad\text{if }\chi(s)=-1 .
+\]
+The resulting vectors have unit norm and occur in opposite pairs.
+Again let \(a\) be the first coordinate magnitude of the point and
+order the other three as \(b\ge c\ge d\). Retain the original sign
+parity, with arbitrary signs at zeros. Let \(A,B_0\) be the first
+and repeated magnitudes for the matching parity and \(D,E\) the
+other pair. The largest scalar product is
+\[
+ S=\max\{Aa+B_0(b+c+d),\ -Da+E(b+c+d),\ Da+E(b+c-d)\}.
+\]
+For the other parity an odd number of signs must be flipped. A
+single least-cost flip suffices, either at \(a\) or at \(d\).
+
+By homogeneity maximize \(a^2+b^2+c^2+d^2-S^2\) on
+\(\max\{a,b\}=1\). Split along the three pairwise ties in \(S\)
+and along \(a=b\). On each piece the residual is a convex quadratic,
+since the active form is a unit vector. It suffices to check vertices.
+The four boundary planes of the ordering cone are
+\(a=0,\ b=c,\ c=d,\ d=0\). Adjoin the four splitting planes, intersect
+each triple of the eight with each of \(a=1\) and \(b=1\), and retain
+nonsingular solutions in the cone with maximum one. The active rank
+criterion shows that this includes all vertices.
+
+The routine \code{cube_sandwich} finds \(19\) and \(13\) distinct
+points for positive and negative parity, respectively. The maximum
+squared residual is \(30726/34225\), attained for positive parity at
+\((40,185,185,26)/185\). Thus the nearest line has distance less
+than \(r\), which suffices by \eqref{eq:cyl} with inner ball \(rB\).
+The cube gives sharpness of the class bound.
+\end{proof}
+
+\section{Obstructions, phase dependence and model illumination numbers}
+\label{sec:obstructions}
+
+The order of the quantifiers matters. A rule given only part of a
+contact system must choose a list that works for every compatible
+body. A different body may witness the failure of each list, or
+even of each deletion from one list. We first give a way to realize
+such witnesses by convex bodies.
+
+\subsection{Spikes and the strict ball test}
+
+\begin{lemma}[Spikes]\label{lem:spike}
+Let \(L=-L\) be a convex body, \(x\notin L\), and
+\(K_x=\conv(L\cup\{x,-x\})\). A ray from \(x\) meets
+\(\intr K_x\) if and only if it meets \(\intr L\).
+\end{lemma}
+
+\begin{proof}
+Only necessity needs proof. Any \(y\in\intr K_x\) can be written as
+\[
+ y=\alpha x-\beta x+\gamma z,\qquad
+ \alpha,\beta\ge0,\quad\gamma>0,\quad
+ \alpha+\beta+\gamma=1,\quad z\in\intr L.
+\]
+Indeed, dilate \(y\) slightly about zero within \(K_x\), represent
+the dilated point in the hull and absorb the resulting positive
+weight of \(0\) into the \(L\)-part. Now
+\[
+       y-x=(2\beta+\gamma)
+                         \left(\frac{\gamma z}{2\beta+\gamma}-x\right).
+\]
+Since \(0<\gamma/(2\beta+\gamma)\le1\), the point
+\(\gamma z/(2\beta+\gamma)\) lies in \(\intr L\) and on the same
+ray from \(x\).
+\end{proof}
+
+For a fixed antipodal code of covering cosine \(c\), take a worst
+radial direction \(u\) and \(x=Ru\) at \(R^2(1-c^2)=1\).
+The lines through \(x\) parallel to the code directions all miss
+\(\intr B\). By Lemma~\ref{lem:spike} the code fails at the tip of
+\(K_x\) with \(L=B\), explaining the rotation at equality in
+Theorem~\ref{thm:ball}. Translates of the open unit ball by \(td\)
+for the code labels \(d\) and a fixed \(t>0\) cover \emph{all} of
+\(RB\) if and only if
+\[
+                 t<1,\qquad R^2-2tcR+t^2<1 .
+\]
+These are the endpoint tests for the convex quadratic in the radius,
+with the second necessary at a worst radial direction.
+
+\begin{proposition}\label{prop:area}
+No fixed set of \(34\) rays passes the strict ball test for all points
+of \(2B\). The obstructing tips can be realized in John position.
+\end{proposition}
+
+\begin{proof}
+At \(2u\) a unit outward label must satisfy \(d\cdot u>\sqrt3/2\).
+Thus its successful set is an open cap of angular radius \(30^\circ\)
+on \(S^3\). In radians its area fraction is
+\[
+ \frac{\int_0^{\pi/6}\sin^2\phi\,d\phi}
+      {\int_0^\pi\sin^2\phi\,d\phi}
+         =\frac16-\frac{\sqrt3}{4\pi}<\frac1{34}.
+\]
+For the strict inequality use \(\sqrt3>19/11\) and \(\pi<22/7\).
+The latter follows by polynomial division and integration in
+\(\int_0^1 x^4(1-x)^4/(1+x^2)\,dx=22/7-\pi>0\).
+The area bound precludes a cover. Each spike \(K_{2u}\) over
+\(B\) fits in a rotated unit cube with \(2u\) as a vertex. The
+orthogonal facet normals with unit weights certify maximality of
+\(B\) by Section~\ref{sec:prelim}. Equivalently, an ellipsoid in
+the cube has row norms at most one and determinant in modulus at
+most one.
+\end{proof}
+
+\subsection{The phase and the individual rays}
+
+\begin{proposition}\label{prop:phase}
+For the tilts in row \(33\) there is a ten-contact John decomposition
+with \(s=1/3\) and a compatible spike for which one phase fails to
+illuminate the tip and a rotation through \(30^\circ\) succeeds there.
+\end{proposition}
+
+\begin{proof}
+Use the two contacts
+\((\sqrt{2/3},\pm\sqrt{1/3},0,0)\) and the eight unit vectors with
+positive first coordinate and all remaining signs on the magnitudes
+\[
+                   (\sqrt7,\sqrt{11},\sqrt{15},\sqrt{15})/\sqrt{48}.
+\]
+Give each weight \(2/5\). All cross terms cancel and the diagonal
+of the sum in \eqref{eq:john} is
+\[
+ \frac25\left(\frac{2}{3}(2,1,0,0)+\frac16(7,11,15,15)\right)
+                  =(1,1,1,1).
+\]
+The first weight is maximal and \((2/5)(1-s^2)\ge1/3\).
+Put \(x=(17/10)e_3\). All slab inequalities hold since
+\((17/10)^2(15/48)<1\). Thus \(K_x\) over \(B\) has the stated
+John decomposition.
+
+Take a second-hexagon axis along \(e_3\). With
+\((p,q)=(4236,6016)/10000\), the squared distance to the nearest
+line is
+\[
+              (17/10)^2\min\{q^2,(1+3p^2)/4\}>1 .
+\]
+Lemma~\ref{lem:spike} gives failure at \(x\). After rotating the
+hexagons by \(30^\circ\) the squared distance is at most
+\((17/10)^2p^2<1\). Rotating this whole example within \(W\) keeps
+the first two contacts and all projection lengths fixed. Thus a phase
+chosen from those data alone cannot work for this row in all frames.
+\end{proof}
+
+\begin{proposition}\label{prop:delete}
+For the orthogonal John frame and every phase, each of the \(28\)
+oriented labels in \eqref{eq:family} is required to pass the directed
+open unit-ball test on the whole slab intersection.
+\end{proposition}
+
+\begin{proof}
+Use four orthogonal contacts of weight one. In the bisectors of the
+first two the domain is \(|x_1|+|x_2|\le\sqrt2\) times the unit
+square in \(W\). Row zero gives \(p=4600/10000,\ q=4610/10000\).
+At \(\pm\sqrt2 e_i\), \(i=1,2\), only the corresponding signed
+axis works, since both tilts are below \(1/\sqrt2\).
+
+For an oriented hexagon label
+\(d=\eps b e_i+\sqrt{1-b^2}\,v\), where \(b=p\) or \(q\) and \(v\)
+is its unit tail direction, take
+\[
+                           x=\eps\sqrt2 e_i+v .
+\]
+The point lies in the slab intersection for every basis of \(W\).
+Since \(|x|^2=3\), a working unit label must have scalar product
+strictly above \(\sqrt2\) with \(x\). The corresponding axis gives
+equality. The other hexagon and the opposite head signs in the same
+hexagon give at most one. Any other label with the same head sign
+in that hexagon gives at most
+\(\sqrt2 b+\sqrt{1-b^2}/2<\sqrt2\), since \(b<7/9\).
+The chosen label gives \(\sqrt2 b+\sqrt{1-b^2}>\sqrt2\), since
+\(1/3<b<1\). This covers both orientations of all twelve tilted lines.
+\end{proof}
+
+For each deletion, the corresponding witness is the tip of a spike
+over \(B\) with this same frame, by Lemma~\ref{lem:spike} and
+\eqref{eq:john}. The witnesses are allowed to be different spikes.
+Indeed Theorem~\ref{thm:sandwich} uses another family of only sixteen
+directions throughout the orthogonal sandwich.
+
+\subsection{What two contacts or an Auerbach frame can determine}
+
+\begin{proposition}\label{prop:two}
+A fixed list of rays illuminating every body compatible with two
+specified orthogonal John contacts of weight one needs at least
+twenty rays.
+\end{proposition}
+
+\begin{proof}
+Use the contact coordinates themselves and consider the four circles
+\[
+ x=(\eps,\delta,z),\qquad \eps,\delta\in\{-1,1\},\quad
+                         z\in\R^2,\quad |z|=\sqrt2 .
+\]
+For each \(x\), rotate a tail basis until its two tail coordinates
+have modulus one. This gives a cube completion for the spike over
+\(B\) without changing the specified contacts. A successful unit
+label at its tip must have \(d\cdot x>\sqrt3\).
+If a label serves two tips \(x,y\), then \(|x+y|>2\sqrt3\), so
+\(x\cdot y>2\). This is impossible on different circles. On one
+circle it forces angular separation less than \(90^\circ\).
+The successful set of a label there, if nonempty, is an open arc
+by the linear inequality in \(z\). It has length at most \(90^\circ\)
+by the separation condition. A cover by four such arcs would force
+their total length to equal the circumference. They could have no
+overlap, contrary to connectedness. At least five are needed per circle.
+\end{proof}
+
+\begin{proposition}\label{prop:auerbach}
+Suppose a fixed list must illuminate every centrally symmetric \(K\)
+with \(C_1\subset K\subset Q_4\) and
+\(\max_{x_i\in K}|\det(x_1,x_2,x_3,x_4)|=1\).
+It must contain at least forty rays.
+\end{proposition}
+
+\begin{proof}
+Use \(C_1\) and its sixteen extensions by pairs \(\pm x\), where
+\(x\) has one zero and three entries in \(\{-1,1\}\).
+The determinant condition follows by multilinearity on the
+generators. A nonsingular choice can use at most one added column,
+and the other axial columns leave a coordinate minor of modulus at
+most one. The coordinate basis gives equality.
+
+The demands are the eight axial vertices of \(C_1\) and the \(32\)
+tips of the extensions, each in its own body. By Lemma~\ref{lem:spike},
+at each demand a successful ray must enter \(\intr C_1\).
+For any two distinct demands \(x,y\) there is a row
+\(n\in\{-1,0,1\}^4\) with \(n\cdot x\ge1\) and \(n\cdot y\le-1\).
+Indeed a common coordinate of opposite signs suffices. If there is
+none and both supports have a private coordinate, use one of each
+with the appropriate signs. In the remaining case a signed axis is
+contained with matching sign in a triple. Give its coordinate the
+matching sign and the two other coordinates the opposite signs to
+those of the triple, reversing the row if the order is reversed.
+The routine \code{frame_checks} also checks all \(780\) pairs and
+\(3360\) determinant tests. Since \(|n\cdot z|<1\) on \(\intr C_1\),
+the two tips require opposite strict signs of \(n\cdot d\).
+No two demands share a ray.
+
+Each extension by itself is illuminated by the eight axes and its
+two new radial labels. They reach the interior from all generators,
+which suffices since every supporting normal at a convex combination
+supports each generator of positive weight there.
+\end{proof}
+
+\subsection{Slices, prescribed lifts and approximation}
+
+\paragraph{Horizontal sections.}
+The inscribed John ball provides both an inner ball and outer slabs.
+A minimum circumscribed ellipsoid of the same body gives no such
+inner inclusion by itself. Polarity exchanges the two extremal
+ellipsoid problems.
+
+For \(K_t=\{y:(y,t)\in K\}\), symmetry and convexity imply
+\(K_t-K_t\subset2K_0\) by taking midpoints of \((y,t)\) and
+\((-y',-t)\). Nevertheless a translate of \(K_0\) need not contain
+\(K_t\). For a nondegenerate tetrahedron \(T\) in three-space take
+\[
+          K=\conv\big((T\times\{1\})\cup((-T)\times\{-1\})\big).
+\]
+Here \(K_0=(T-T)/2\) and \(K_1=T\) have the same width in each
+direction. If a translate of \(K_0\) contained \(K_1\), the two
+nonnegative support slacks in any pair of opposite directions would
+sum to zero. Equality of all supports would make \(T\) centrally
+symmetric, impossible since at least three spanning vertex pairs
+would be required.
+
+\paragraph{Two lifts per prescribed direction.}
+For this example only, use \emph{inward} vectors. Project \(Q_4\)
+along \(e=(1,1,1,1)\) onto \(e^\perp\). A point \(y\in e^\perp\)
+lifts to the cube if and only if the height intervals
+\([-1-y_i,1-y_i]\) have common intersection, equivalently
+\(y_j-y_i\le2\) for all \(i,j\). The fourteen mixed sign patterns
+project to vertices. Their tight differences form connected complete
+bipartite graphs, determining the point in \(e^\perp\), and the two
+constant patterns project to zero. Over each such vertex the height
+is unique.
+
+Let \(S\) be the set of negative indices of a mixed sign pattern.
+A lift \(w+he\) of an inward vector \(w\in e^\perp\) enters the
+cube at that vertex precisely when
+\[
+                    \max_{i\in S}(-w_i)<h<\min_{j\notin S}(-w_j).
+\]
+This interval is nonempty precisely when all tight projected
+differences decrease. Consider the four vectors
+\[
+ \begin{gathered}
+ (3,1,-1,-3),\qquad (1,-1,-1,1),\\
+ (-1,3,-3,1),\qquad (0,1,-1,0)
+ \end{gathered}
+\]
+and their negatives. For each vector the possible sets \(S\) are
+the strict upper level sets of its coordinates. For the four displayed
+vectors they are, in order,
+\[
+ \begin{array}{ll}
+ \{1\},\ \{1,2\},\ \{1,2,3\}, & \{1,4\},\\
+ \{2\},\ \{2,4\},\ \{1,2,4\}, & \{2\},\ \{1,2,4\}.
+ \end{array}
+\]
+Negation gives the complements. These lists cover all fourteen
+projected vertices, as also checked by \code{lift_test}. Only the
+first vector serves \(\{1\},\{1,2\},\{1,2,3\}\). Its respective
+height intervals are
+\[
+                         (-3,-1),\qquad(-1,1),\qquad(1,3).
+\]
+They are disjoint, so two lifts of this prescribed horizontal ray
+cannot suffice. The weak-sign hypothesis in Theorem~\ref{thm:sign}
+is what permits the two extreme heights there.
+
+\paragraph{Density of polytopes with parallel mates.}
+The parallel-mate hypothesis of Corollary~\ref{cor:belt} alone cannot
+justify passage to a Hausdorff limit. For any full-dimensional
+polytope \(P\) choose a unit vector in each distinct unoriented edge
+direction and put
+\[
+                     P_\eps=P+\eps\sum_v[-v,v]\qquad(\eps>0).
+\]
+Every edge of \(P_\eps\) is parallel to an old edge direction.
+Indeed, the face exposed in a Minkowski sum is the sum of the
+respective exposed faces, and for an exposed edge each summand
+face must be a point or a segment parallel to the edge.
+Now expose a two-face of \(P_\eps\). For each of its edge directions
+\(v\) the exposing functional annihilates \(v\). Hence the two-face
+has \(\eps[-v,v]\) as a summand, and both opposite support lines
+parallel to \(v\) contain edges. Thus \(P_\eps\) has the parallel-mate
+property and converges to \(P\). Approximating a centrally symmetric
+body by convex hulls of finite symmetric nets and then using this
+construction proves density even within the symmetric class.
+Passage to the limit requires control of strict entry or a surviving
+structural property, such as the weak signs proved for zonoids.
+
+\subsection{Exact illumination numbers}
+
+\begin{proposition}\label{prop:models}
+The illumination numbers in Table~\ref{tab:models} are exact.
+For the Hansen polytope of a graph on three vertices the numbers
+are \(16,12,10,8\) according as the graph has \(0,1,2,3\) edges.
+\end{proposition}
+
+\begin{table}[htbp]
+\centering
+\caption{Illumination of model four-dimensional bodies.}
+\label{tab:models}
+\small
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Body & \(I(K)\) & Governing condition\\
+\midrule
+\(Q_4\), \(B_1^2\times B_\infty^2\) & 16 & Strict vertex signs\\
+\(C_1\) & 8 & One dominant signed coordinate\\
+\(F\) & 8 & Three vertices per star\\
+\(B_p^4,\ 1<p<\infty\) & 5 & Positive spanning\\
+\(B_1^3\times[-1,1]\) & 12 & Six demands on each end\\
+\(B_\infty^3\times[-1,1]\) & 16 & Eight demands on each end\\
+Bipyramid over \(B_\infty^3\) & 10 & Eight equatorial vertices and two poles\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+For a polytope it suffices to illuminate the vertices, by the
+support observation at the end of Proposition~\ref{prop:auerbach}.
+The cube case follows from \eqref{eq:normals}, and a planar
+diamond is linearly equivalent to a square. At a cross-polytope
+vertex \(\sigma e_i\) the active sign inequalities require
+\(\sigma d_i>\sum_{j\ne i}|d_j|\). These conditions are mutually
+exclusive at distinct vertices and the signed axes suffice.
+This also gives six directions for \(B_1^3\).
+
+For a power ball with \(1<p<\infty\), differentiating
+\(\sum_i|x_i|^p\) gives a unique supporting normal ray at every
+boundary point. By \eqref{eq:normals} positive spanning suffices.
+Four vectors or fewer cannot suffice. If they fail to span, take a
+nonzero annihilator, and if they form a basis take a functional
+negative on all four. Such a functional supports the body somewhere.
+The four coordinate vectors and their negative sum positively span,
+so five suffice.
+
+At a vertex of \(F\) supported on coordinates \(i,j\), the label
+must match both signs strictly and satisfy
+\[
+                      |d_i|+|d_j|>\sum_{k\notin\{i,j\}}|d_k| .
+\]
+These are precisely the active box and \(1\)-norm conditions.
+Only one sign pattern per support and at most one support in each
+of the three complementary pairs can be served. Thus each label
+serves at most three vertices, and eight are necessary for the
+twenty-four vertices. For \(1\le i\le4\) take a vector with \(3\)
+in position \(i\), \(1\) after it and \(-1\) before it, together
+with its negative. For \(i<j\) the star centred at \(i\) covers the
+equal signs, and the one centred at \(j\) covers the opposite signs.
+The strict comparison is \(4>2\). Neither an axis nor an equal-magnitude
+sign vector illuminates any vertex of \(F\).
+
+For a product \(L\times[-1,1]\), the two ends require disjoint
+vertical signs and the horizontal projections for each end must
+illuminate \(L\). Pairing each base direction with both signs also
+suffices, giving \(2I(L)\). For a bipyramid given by
+\(\norm{x}_L+|t|\le1\), with \(L=-L\), at the two poles the
+appropriate signed vertical component must strictly dominate the
+horizontal norm. At an equatorial boundary point a label \((d,h)\)
+must illuminate the base with \(d\). For a working step \(s>0\)
+the inequalities \(1-s\norm{d}_L\le\norm{x-sd}_L<1-s|h|\)
+also force \(\norm{d}_L>|h|\). The demands are disjoint. Horizontal base labels and two
+vertical rays suffice, since every support at a point between the
+equator and a pole supports both endpoints. This gives \(I(L)+2\).
+
+For a graph \(G\) on three vertices define
+\[
+       H(G)=\conv\{\pm(\mathbf{1}_S,1):S\text{ is a stable set of }G\}.
+\]
+Write \(t\) for the last coordinate. On a free binary coordinate
+the linear change \(x_i\mapsto2x_i-t\) centres the upper segment
+and its opposite simultaneously. For the empty graph apply this
+to all three coordinates to obtain a cube product. For one edge the
+upper base is a triangle times a segment. Centre the free segment.
+The lifted triangle consists of three linearly spanning generators
+in three-space, whose signed hull is a cross-polytope, giving
+\(B_1^3\times[-1,1]\) up to a linear map. For a path of two edges,
+the upper base consists of a square on the two leaves and the apex
+given by the singleton middle vertex. Centring the leaf coordinates
+turns the lifted square and its opposite into a three-cube. The
+remaining pair is transverse to its span, giving a bipyramid after
+a linear change. For the complete graph the upper tetrahedron lifts
+to four basis vectors in suitable coordinates, giving \(C_1\).
+This exhausts the eight labelled graphs.
+\end{proof}
+
+\subsection{Sharpness for the three fixed polyhedral codes}
+
+\begin{proposition}\label{prop:sharp}
+For the respective families \(\mathcal D\) in Theorem~\ref{thm:poly},
+the maximum distance to the nearest line is attained at the point
+\(x\) in the corresponding column of the array
+\[
+ \begin{array}{c|ccc}
+       L&Q_4&C_1&F\\ \hline
+       x&e_1&(2,2,1,-1)/6&(1,1,0,0)\\
+       \delta_L(\mathcal D)&1/2&2/3&3/4
+ \end{array}
+\]
+Consequently the corresponding endpoint inclusions
+\(rL\subset K\subset L\), \(r=\delta_L(\mathcal D)\), do not
+suffice for those fixed lists in the given coordinates.
+\end{proposition}
+
+\begin{proof}
+The upper bounds are proved in Section~\ref{sec:models}. For the
+cube at \(e_1\) the residual has norm at least
+\(\max\{|1-ts_1|,|t|\}\ge1/2\) on each sign line.
+
+For the other two models a functional \(n\in L^\circ\) annihilating
+\(d\) gives \(\norm{x-td}_L\ge n\cdot x\) for every real \(t\).
+For \(C_1\) take the sign rows. For \(F\) take the sign rows and
+the doubled signed axes and divide all rows by two. These are polar
+generators by the defining inequalities. To make the finite lower
+bound explicit, use the unscaled rows and seek a row annihilating
+\(d\), or a pair \(a,b\) with \(i=a\cdot d>0>j=b\cdot d\).
+In the latter case the row
+\[
+                            \frac{i b-j a}{i-j}
+\]
+is a convex combination annihilating \(d\). With the integer test
+point \(X\) and target \(q\) given below, test \(a\cdot X\ge q\)
+for a single annihilating row, or
+\(i(b\cdot X)-j(a\cdot X)\ge(i-j)q\) for a pair.
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & \(X\) & \(q\) & Row divisor & Labels certified\\
+\midrule
+\(C_1\)&\((2,2,1,-1)\)&\(4\)&\(1\)&16\\
+\(F\)&\((1,1,0,0)\)&\(3/2\)&\(2\)&16\\
+\bottomrule
+\end{tabular}
+\end{center}
+The routine \code{dual_witness} finds a certificate for every label.
+Rescaling the first point by \(1/6\) gives \(4/6\), and dividing
+the second functional by two gives \(3/4\). These tests allow all
+real step lengths, including zero.
+
+Finally, the indicated point \(x\) is on the boundary of \(L\).
+Take \(K=\conv(rL\cup\{\pm x\})\). No code line through \(x\) enters
+\(\intr(rL)\), so Lemma~\ref{lem:spike} precludes illumination by
+this list. A different choice of lines at equality remains possible.
+\end{proof}
+
+\section{Computational certificate and verification}\label{sec:certificate}
+
+The complete finite certificate is regenerated by
+\code{verify_hadwiger_4d_sym28.py}. The script needs no arguments or input files. Table~\ref{tab:census} gives the computation sizes.
+In particular the \(1156\) intervals output in Claim~\ref{cl:tail}
+give \(1156\) distinct triples. Their counts in increasing order of
+\(t=1,\ldots,8\) are \(299,270,219,162,107,63,30,6\).
+The distribution of the \(1299\) moment comparisons is recorded
+in Table~\ref{tab:mult}.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact finite computations. Counts for paired or grouped tests
+are given in the order indicated.}
+\label{tab:census}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Computation & Count or maximum\\
+\midrule
+Cosines at integer angles from \(0\) to \(90\) & 91\\
+Closed tilt and angular cells & \(67\cdot30=2010\)\\
+Simplex nodes, cutoff leaves, strict leaves, depth &
+ \(91\,778,\ 1618,\ 67\,718,\ 15\)\\
+Edge occurrences, terminal segments, depth & \(72\,360,\ 83\,602,\ 13\)\\
+Empty and retained scalar ranges & \(1731,\ 279\)\\
+Distinct tail triples & \(1156\)\\
+Feasible positive and infeasible angular thresholds & \(48,\ 12\)\\
+Component and contact classes & \(1299\)\\
+Largest moment ratio & \(159\,913\,803/160\,000\,000\)\\
+\midrule
+Rational octagon rays in each plane & 8\\
+Cube, cross-polytope and \(24\)-cell vertex demands & \(16,\ 8,\ 24\)\\
+Positive and negative parity chamber points & \(19,\ 13\)\\
+Largest squared residual in the cube & \(30726/34225\)\\
+\(24\)-cell systems per side, vertices by side & \(70,\ 11,\ 10\)\\
+Steps per vertex, tight minima by side & \(13,\ 1,\ 3\)\\
+Dual tests for the cross-polytope and \(24\)-cell & \(16,\ 16\)\\
+Triple extensions, four-column tests, demand pairs & \(16,\ 3360,\ 780\)\\
+Labelled graphs and mixed projection vertices & \(8,\ 14\)\\
+Phase example (contacts, spikes, phases) & \(10,\ 1,\ 2\)\\
+Distinct semantic negative controls & 79\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Arithmetic and reproduction.}
+The \(879\)-line program uses Python \(3.8\) or later and only
+\code{itertools}, \code{math} (integer square root) and
+\code{fractions} from the standard library. It uses integers,
+floor division, exact rational numbers and comparisons after clearing
+positive denominators. For example, the upper integer square root
+of \(n>0\) is \(1+\lfloor\sqrt{n-1}\rfloor\), and for \(n=0\)
+it is zero. There are no floating-point operations, floating-point
+or complex literals, true-division operators, \code{assert} statements
+or broad exception handlers. The following commands reproduce the
+four runs from the directory containing the script.
+\begin{quote}
+\small
+\begin{verbatim}
+python3 verify_hadwiger_4d_sym28.py
+python3 -O verify_hadwiger_4d_sym28.py
+python3 -OO verify_hadwiger_4d_sym28.py
+PYTHONHASHSEED=42 python3 verify_hadwiger_4d_sym28.py
+\end{verbatim}
+\end{quote}
+Each successful run prints only \code{PASS} followed by a newline
+and exits with status zero. The reported runs each took under one
+second and used less than \(35\) MiB. These measurements depend
+on the machine and interpreter.
+
+The tests use explicit exceptions and remain active under optimization.
+The \(79\) negative controls perturb, among other things, the cosine
+bounds, interval coverage, tilt coefficients, subdivision depth,
+phase thresholds, chamber bounds and dilation. Each perturbation
+must trigger its own prescribed diagnostic of type \code{RuntimeError}.
+Acceptance, a different diagnostic or a repeated control is an error.
+
+\paragraph{Scope.}
+The program certifies the finite inequalities for the two subdivisions
+in Claim~\ref{cl:large}, the scalar envelopes in Claim~\ref{cl:tail},
+the phase thresholds and ratios in Claim~\ref{cl:moment}, and the
+scalar estimates for the common step. The two proofs of
+Claim~\ref{cl:large} share the input cells. Claims~\ref{cl:tail}
+and~\ref{cl:moment} each use one implementation. The auxiliary
+computations test the rational octagon, chamber vertices and steps,
+dual witnesses, vertex incidences, determinants, separators, projected
+lift intervals and the two phases of the ten-contact example.
+For the graphs the script counts stable sets and checks the prism and
+square descriptions. The geometric product and bipyramid arguments
+give their illumination numbers.
+
+The reductions from arbitrary real bodies, the completeness of the
+subdivisions and vertex enumerations, and the projective-circle
+argument are analytic. In particular, Proposition~\ref{prop:delete} proves the deletion
+obstruction for every phase directly from the row-zero tilts. The
+numerical phase example uses row \(33\). The
+verification is a finite arithmetic computation without sampling
+contact systems or formalizing the geometric proof in a proof assistant.
+We claim no optimality for the spherical codes, the common dilation
+or the number of lines attainable by adaptive choices.
+
+\section*{Author Contributions and Use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{ABP}
+A.~Arman, A.~V.~Bondarenko and A.~Prymak,
+\emph{On Hadwiger's covering problem in small dimensions},
+Canad. Math. Bull. \textbf{68} (2025), no.~4, 1239--1250.
+\doi{10.4153/S0008439525000384}.
+
+\bibitem{Bez}
+K.~Bezdek,
+\emph{Classical Topics in Discrete Geometry},
+CMS Books in Mathematics, Springer, New York, 2010.
+\doi{10.1007/978-1-4419-0600-7}.
+
+\bibitem{Bol}
+V.~G.~Boltyanski,
+\emph{The problem of illuminating the boundary of a convex body},
+Izv. Moldav. Fil. Akad. Nauk SSSR (1960), no.~10~(76), 77--84
+(in Russian).
+
+\bibitem{BM}
+V.~Boltyanski and H.~Martini,
+\emph{Covering belt bodies by smaller homothetical copies},
+Beitr\"age Algebra Geom. \textbf{42} (2001), no.~2, 313--324.
+
+\bibitem{BMS}
+V.~Boltyanski, H.~Martini and P.~S.~Soltan,
+\emph{Excursions into Combinatorial Geometry},
+Universitext, Springer, Berlin, 1997.
+\doi{10.1007/978-3-642-59237-9}.
+
+\bibitem{GM}
+I.~Gohberg and A.~S.~Markus,
+\emph{A certain problem about the covering of convex sets with
+homothetic ones}, Izv. Moldav. Fil. Akad. Nauk SSSR (1960),
+no.~10~(76), 87--90 (in Russian).
+
+\bibitem{Had}
+H.~Hadwiger,
+\emph{Ungel\"oste Probleme Nr.~20},
+Elem. Math. \textbf{12} (1957), 121.
+
+\bibitem{John}
+F.~John,
+\emph{Extremum problems with inequalities as subsidiary conditions},
+in \emph{Studies and Essays Presented to R.~Courant on his 60th
+Birthday}, Interscience, New York, 1948, pp.~187--204.
+
+\bibitem{Las}
+M.~Lassak,
+\emph{Solution of Hadwiger's covering problem for centrally symmetric
+convex bodies in \(E^3\)}, J. London Math. Soc. (2) \textbf{30}
+(1984), no.~3, 501--511. \doi{10.1112/jlms/s2-30.3.501}.
+
+\bibitem{Levi}
+F.~W.~Levi,
+\emph{\"Uberdeckung eines Eibereiches durch Parallelverschiebungen
+seines offenen Kerns}, Arch. Math. \textbf{6} (1955), no.~5, 369--370.
+
+\bibitem{Pieck}
+C.~Pieck,
+\emph{A new upper bound \(H_4^s\le60\) for Hadwiger's covering
+problem on centrally symmetric convex bodies in \(\R^4\)},
+Zenodo preprint, 2026. \doi{10.5281/zenodo.24620286}.
+
+\bibitem{Pry}
+A.~Prymak,
+\emph{Thirty-two illuminating directions for centrally symmetric
+convex bodies in \(\R^4\)},
+\href{https://hexagonmath.org/2612.00234v1}{Hexagon 2612.00234v1},
+December 2, 2026.
+
+\bibitem{PS}
+A.~Prymak and V.~Shepelska,
+\emph{On the Hadwiger covering problem in low dimensions},
+J. Geom. \textbf{111} (2020), Article~42.
+\doi{10.1007/s00022-020-00554-3}.
+
+\bibitem{Pull}
+A.~R.~Pullagurla,
+\emph{Centrally symmetric convex bodies in \(\R^4\) are illuminated
+by 23 pairs of opposite directions}, Zenodo preprint, 2026.
+\doi{10.5281/zenodo.24763571}.
+
+\bibitem{Rog}
+C.~A.~Rogers,
+\emph{A note on coverings},
+Mathematika \textbf{4} (1957), no.~1, 1--6.
+\doi{10.1112/S0025579300001030}.
+
+\bibitem{RZ}
+C.~A.~Rogers and C.~Zong,
+\emph{Covering convex bodies by translates of convex bodies},
+Mathematika \textbf{44} (1997), no.~1, 215--218.
+\doi{10.1112/S0025579300012079}.
+
+\bibitem{Xiang}
+C.~Xiang,
+\emph{Thirty illuminating directions for centrally symmetric convex
+bodies in dimension four}, Zenodo preprint, December 13, 2026.
+\doi{10.5281/zenodo.25138401}.
+\href{https://github.com/xccElephant/illumination-4d-cs}{Manuscript and certificate}.
+
+\end{thebibliography}
+\end{document}

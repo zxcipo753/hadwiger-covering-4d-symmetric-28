@@ -1,0 +1,36 @@
+{
+  "title": "Twenty-Eight Illuminating Directions for Centrally Symmetric Convex Bodies in Dimension Four",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-13",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "keywords": [
+    "Hadwiger covering problem",
+    "illumination number",
+    "centrally symmetric convex bodies",
+    "John ellipsoid",
+    "homothetic covering",
+    "Banach-Mazur distance",
+    "computer-assisted proof"
+  ],
+  "description": "<p>Every centrally symmetric convex body K in four dimensions can be illuminated by fourteen pairs of opposite directions. This gives 16 &le; H<sub>4</sub><sup>s</sup> &le; 28. In symmetric John position, the 28 oriented unit vectors d give a covering of K by the translates (4/5)d + (2499/2500)K. Open cylinders of radius 999/1000 about the fourteen lines cover the entire intersection of the slabs of a John decomposition with at most ten terms.</p><p>Two contact normals determine orthogonal bisectors and a complementary plane. Two staggered regular hexagons tilt out of this plane towards the bisectors. The projections of the remaining contacts certify arcs of admissible lines on the projective circle. A weighted combination of two second moments yields one phase valid for the whole slab intersection. An exact integer and rational certificate treats 2,010 closed parameter cells, 1,156 triples bounding possible failures and 1,299 moment comparisons. The largest moment ratio is 159913803/160000000.</p><p>A weak-sign condition on supporting normals gives sixteen directions, in particular for a body with a nontrivial segment summand. Further results give explicit Banach-Mazur neighbourhoods of the Euclidean ball, cube, cross-polytope and regular 24-cell, exact illumination numbers for model bodies, and lower bounds for rules using only partial contact data.</p>",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/hadwiger-covering-4d-symmetric-28",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
